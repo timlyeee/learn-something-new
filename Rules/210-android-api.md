@@ -8,4 +8,5 @@
 - 手机发音使用 NativeLearning 原生 TTS，需要设备安装日语语音；不能把系统缺少语音包误报成题目错误。
 - 构建入口为 `scripts/build-android.ps1`，支持显式 SdkPath、JavaPath；优先使用用户指定的 D:\SDK\Android，环境不可写时明确说明，不修改整个 SDK 目录权限。
 - Java 使用 21，Android 编译 API 36、最低 API 24，版本以 android/variables.gradle 为准。SDK、Java、Gradle 缓存不入库。
+- Android 的 `versionName` 取自根目录 `package.json`，`versionCode` 从三段版本号计算，功能版本和补丁版本各占三位。打包后核对 APK 清单中的两项版本信息。[Android 版本说明](https://developer.android.com/studio/publish/versioning)
 - 本机测试 APK 输出到 artifacts/，构建和签名验证通过后才能提供安装包。调试签名不等于商店发布签名，真机未验证必须明确说明。

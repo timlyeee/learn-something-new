@@ -1,0 +1,7 @@
+These clips were synthesized from individual Japanese katakana with Open JTalk
+via pyopenjtalk-plus 0.4.1.post10, then trimmed and normalized with FFmpeg.
+
+HTS Voice “Mei” (mei_normal), released by the MMDAgent Project Team.
+Copyright (c) 2009–2013 Nagoya Institute of Technology, Department of Computer Science.
+https://www.mmdagent.jp/
+Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/

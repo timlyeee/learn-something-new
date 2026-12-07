@@ -264,6 +264,92 @@
   font-size: 24px;
 }
 
+.kana-dictation .quiz-top {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.kana-dictation .quiz-top .link {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.kana-dictation h1 {
+  margin: 0;
+}
+
+.kana-dictation .sound-button {
+  margin: 14px 0 18px;
+}
+
+.kana-dictation-workspace {
+  position: relative;
+  display: grid;
+  align-items: stretch;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.kana-dictation .kana-writing-pad {
+  width: min(100%, 300px);
+}
+
+.kana-dictation-feedback:empty {
+  position: absolute;
+}
+
+.kana-dictation-answer {
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.kana-dictation-answer h2,
+.kana-dictation-answer h3 {
+  margin: 0;
+}
+
+.kana-dictation-glyph {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--primary-strong);
+}
+
+.kana-dictation-glyph strong {
+  font-size: 64px;
+  line-height: 1.25;
+}
+
+.kana-dictation-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kana-dictation-word strong {
+  font-size: 22px;
+}
+
+.kana-dictation-word mark {
+  padding: 0 2px;
+  border-radius: var(--radius-sm);
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+@media (min-width: 620px) {
+  .kana-dictation-workspace[data-revealed="true"] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .kana-matching-question {
   margin-top: 10px;
 }

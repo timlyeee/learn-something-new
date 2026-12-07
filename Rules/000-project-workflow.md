@@ -16,6 +16,8 @@
 - 与用户用中文沟通，说明具体结果、验证与尚未确认的限制。
 - 先检查 Git 状态，保留用户修改；不要覆盖已有学习进度或凭据。
 - 本项目使用 npm 和 package-lock.json，安装后保持锁文件同步。
+- 版本号采用「主版本.功能版本.补丁版本」。小修复递增第三段（如 `1.0.0 → 1.0.1`）；新增功能或明显的功能改动递增第二段，并将第三段归零（如 `1.0.1 → 1.1.0`）。主版本号用于明确的大版本迭代。
+- 出包时根据本次交付内容升一次版本。使用 `npm version patch --no-git-tag-version` 或 `npm version minor --no-git-tag-version` 同步更新 `package.json` 和 `package-lock.json`。同一版本重新构建时沿用原版本号。
 - 开发使用 `npm run dev`；正式网页使用 `npm run build` 后 `npm start`。本机页面地址为 `http://127.0.0.1:3000`。
 - TypeScript 变更运行 `npm run check`；复习算法、题目生成、存储迁移和 API 合约变更运行 `npm test`；页面或打包变更运行 `npm run build`。
 - 页面布局变更检查手机宽度和实际交互。区分网页验证、APK 编译验证与真机验证，不把编译成功写成真机通过。

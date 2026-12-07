@@ -1,20 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowCounterClockwise, Eraser, Eye } from "@phosphor-icons/react";
 import type { KanaWritingQuestion as KanaWritingQuestionData } from "../domain/types";
-
-function resizeCanvas(canvas: HTMLCanvasElement): void {
-  const rect = canvas.getBoundingClientRect();
-  const ratio = Math.max(window.devicePixelRatio || 1, 1);
-  canvas.width = Math.round(rect.width * ratio);
-  canvas.height = Math.round(rect.height * ratio);
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  context.lineCap = "round";
-  context.lineJoin = "round";
-  context.lineWidth = 8;
-  context.strokeStyle = getComputedStyle(canvas).color;
-}
+import KanaWritingPad from "./KanaWritingPad";
 
 export default function KanaWritingQuestion({
   question,
@@ -25,67 +12,16 @@ export default function KanaWritingQuestion({
   disabled: boolean;
   onAnswer: (correct: boolean) => void;
 }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const drawing = useRef(false);
-  const lastPoint = useRef({ x: 0, y: 0 });
+  const [padVersion, setPadVersion] = useState(0);
   const [hasInk, setHasInk] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const [showGuide, setShowGuide] = useState(true);
   const [guideReplay, setGuideReplay] = useState(0);
 
   function clear(): void {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (canvas && context) {
-      const rect = canvas.getBoundingClientRect();
-      context.clearRect(0, 0, rect.width, rect.height);
-    }
+    setPadVersion((value) => value + 1);
     setHasInk(false);
     setReviewing(false);
-  }
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    resizeCanvas(canvas);
-    const onResize = () => {
-      resizeCanvas(canvas);
-      setHasInk(false);
-      setReviewing(false);
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [question.id]);
-
-  function point(event: React.PointerEvent<HTMLCanvasElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-  }
-
-  function start(event: React.PointerEvent<HTMLCanvasElement>): void {
-    if (disabled || reviewing) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    drawing.current = true;
-    lastPoint.current = point(event);
-  }
-
-  function move(event: React.PointerEvent<HTMLCanvasElement>): void {
-    if (!drawing.current || disabled || reviewing) return;
-    const context = event.currentTarget.getContext("2d");
-    if (!context) return;
-    const nextPoint = point(event);
-    context.beginPath();
-    context.moveTo(lastPoint.current.x, lastPoint.current.y);
-    context.lineTo(nextPoint.x, nextPoint.y);
-    context.stroke();
-    lastPoint.current = nextPoint;
-    setHasInk(true);
-  }
-
-  function stop(event: React.PointerEvent<HTMLCanvasElement>): void {
-    drawing.current = false;
-    if (event.currentTarget.hasPointerCapture(event.pointerId))
-      event.currentTarget.releasePointerCapture(event.pointerId);
   }
 
   return (
@@ -107,16 +43,12 @@ export default function KanaWritingQuestion({
           <span>动画轮廓提示</span>
         </div>
       )}
-      <div className="kana-writing-pad">
-        <canvas
-          ref={canvasRef}
-          aria-label={`书写 ${question.reading} 对应的假名`}
-          onPointerDown={start}
-          onPointerMove={move}
-          onPointerUp={stop}
-          onPointerCancel={stop}
-        />
-      </div>
+      <KanaWritingPad
+        key={padVersion}
+        label={`书写 ${question.reading} 对应的假名`}
+        disabled={disabled || reviewing}
+        onInk={() => setHasInk(true)}
+      />
       <div className="kana-writing-controls">
         <button
           type="button"

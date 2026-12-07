@@ -12,6 +12,7 @@ import { speak } from "../../../lib/speech";
 import type { QuizResult } from "../../../lib/quiz";
 import { useBack } from "../../../lib/back";
 import type { KanaCardTarget } from "../../../data/knowledgeCards";
+import KanaDictation from "../components/KanaDictation";
 import KanaQuizSession from "../components/KanaQuizSession";
 import { generateKanaExercises } from "../domain/KanaExerciseGenerator";
 import { isKanaLevelUnlocked } from "../domain/progression";
@@ -31,6 +32,7 @@ export default function Kana({
     initialTarget?.script ?? "hiragana",
   );
   const [view, setView] = useState<"path" | "chart">("path");
+  const [dictating, setDictating] = useState(false);
   const [selected, setSelected] = useState<Level | null>(() =>
     initialTarget
       ? (levelsFor(initialTarget.script).find(
@@ -43,10 +45,19 @@ export default function Kana({
   const completed = levels.filter(
     (level) => results[level.id]?.stars > 0,
   ).length;
-  useBack(selected ? (started ? 3 : 2) : 0, () => {
+  useBack(selected && started ? 3 : selected || dictating ? 2 : 0, () => {
     if (started) setStarted(false);
+    else if (dictating) setDictating(false);
     else setSelected(null);
   });
+  if (dictating)
+    return (
+      <KanaDictation
+        script={script}
+        onComplete={activity}
+        onExit={() => setDictating(false)}
+      />
+    );
   if (selected && started)
     return (
       <KanaQuizSession
@@ -195,6 +206,7 @@ export default function Kana({
           >
             假名表
           </button>
+          <button onClick={() => setDictating(true)}>听音默写</button>
         </div>
       </div>
       {view === "path" ? (

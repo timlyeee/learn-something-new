@@ -1,4 +1,17 @@
+import groovy.json.JsonSlurper
+
 apply plugin: 'com.android.application'
+
+def packageJson = rootProject.layout.projectDirectory.file('../package.json')
+def appVersion = new JsonSlurper().parseText(providers.fileContents(packageJson).asText.get()).version
+if (!(appVersion instanceof String && appVersion ==~ /(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,2})\.(0|[1-9]\d{0,2})/)) {
+    throw new GradleException("Expected major.minor.patch in package.json, got '${appVersion}'")
+}
+def (major, minor, patch) = appVersion.tokenize('.').collect { it.toInteger() }
+def appVersionCode = major * 1_000_000L + minor * 1_000 + patch
+if (appVersionCode < 1 || appVersionCode > 2_100_000_000) {
+    throw new GradleException("Android versionCode is out of range for '${appVersion}'")
+}
 
 android {
     namespace = "com.learnnew.app"
@@ -7,8 +20,8 @@ android {
         applicationId "com.learnnew.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode appVersionCode.intValue()
+        versionName appVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
