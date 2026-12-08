@@ -286,7 +286,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       sectionId: "kana-matching",
       kind: "kana-matching",
       hint: "依次点击左侧假名和右侧读音完成配对",
-      speak: pairs.map((pair) => pair.glyph).join("、"),
+      speak: pairs.map((pair) => pair.glyph),
       answer: "__all-matched__",
       pairs,
       explanation: `完成了 ${pairs.length} 组假名与读音配对。`,

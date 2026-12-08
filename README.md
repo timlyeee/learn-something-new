@@ -75,7 +75,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1 -S
 
 安装包输出为 `artifacts/learnnew-android.apk`，使用本机调试签名，适合直接安装学习，不能视为商店发布版。升级需保持包名和签名不变；卸载会清除本地进度，建议先导出备份。
 
-手机端直接通过原生 HTTPS 请求连接设置中的 AI 服务，不访问电脑 localhost，不需要电脑常开。需要在手机设置页填写密钥。发音使用手机原生 TTS；若提示缺少日语语音，需要在系统文字转语音设置安装日语语音包。备份通过系统分享菜单保存，网页与手机进度可通过 JSON 导出、导入迁移。
+手机端直接通过原生 HTTPS 请求连接设置中的 AI 服务，在手机设置页填写密钥即可使用。内置假名、词语及课程的发音随应用打包，飞行模式下也可以播放。备份通过系统分享菜单保存，网页与手机进度可通过 JSON 导出、导入迁移。
 
 `android/` 是可维护的原生工程，`capacitor.config.ts` 为打包配置。`npx cap sync android` 同步网页输出，不应覆盖自定义的 NativeLearning 插件。密钥、签名文件、SDK 路径、缓存、APK 输出不提交。
 

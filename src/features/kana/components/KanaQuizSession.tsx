@@ -1,8 +1,8 @@
-import { Plant, SpeakerHigh, Trophy, X } from "@phosphor-icons/react";
+import { Plant, Trophy, X } from "@phosphor-icons/react";
 import { useExerciseSession } from "../../exercises/useExerciseSession";
 import SoundEffectsToggle from "../../exercises/components/SoundEffectsToggle";
 import type { QuizResult } from "../../../lib/quiz";
-import { speak } from "../../../lib/speech";
+import PronunciationButton from "../../../components/PronunciationButton";
 import type { KanaExerciseSet, KanaQuestion } from "../domain/types";
 import KanaChoiceQuestion from "./KanaChoiceQuestion";
 import KanaMatchingQuestion from "./KanaMatchingQuestion";
@@ -201,12 +201,7 @@ export default function KanaQuizSession({
         </div>
         <div className="exercise-question-heading">
           <h3 className="question-title">{question.hint}</h3>
-          <button
-            className="sound-button"
-            onClick={() => speak(question.speak)}
-          >
-            <SpeakerHigh size={16} weight="regular" /> 听一听
-          </button>
+          <PronunciationButton text={question.speak} />
         </div>
 
         {question.kind === "kana-writing" ? (

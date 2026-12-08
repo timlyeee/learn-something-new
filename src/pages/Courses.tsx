@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { SpeakerHigh } from "@phosphor-icons/react";
 import { allCourseCards, courses } from "../data/content";
-import { speak } from "../lib/speech";
+import { courseCardSpeech, courseDialogueSpeech } from "../lib/courses";
 import { questionsFromCards, type QuizResult } from "../lib/quiz";
 import { useBack } from "../lib/back";
 import QuizSession from "../components/QuizSession";
+import PronunciationButton from "../components/PronunciationButton";
 
 export default function Courses({
   selected,
@@ -75,19 +75,11 @@ export default function Courses({
         <span className="eyebrow">LESSON {course.id + 1}</span>
         <h1>{course.title}</h1>
         <p className="dialogue">{course.dialogue}</p>
-        <button
+        <PronunciationButton
           className="secondary"
-          onClick={() =>
-            speak(
-              course.dialogue
-                .split("\n")
-                .filter((_, i) => i % 2 === 0)
-                .join("。"),
-            )
-          }
-        >
-          <SpeakerHigh size={16} weight="regular" /> 听日语示范
-        </button>
+          label="听日语示范"
+          text={courseDialogueSpeech(course.dialogue)}
+        />
         <p className="notice">{course.grammar}</p>
         <div className="card-preview-list">
           {course.cards.map((card) => (
@@ -97,6 +89,11 @@ export default function Courses({
                 {card.back}
                 {card.reading ? ` · ${card.reading}` : ""}
               </span>
+              <PronunciationButton
+                className="link"
+                label="听发音"
+                text={courseCardSpeech(card)}
+              />
             </div>
           ))}
         </div>

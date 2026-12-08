@@ -1,0 +1,11 @@
+Files named kokoro-*.mp3 contain Japanese speech synthesized for LearnNew.
+They were generated with Kokoro-82M v1.0, the jf_alpha voice, and Misaki's Japanese phonemizer.
+Kokoro and its ONNX conversion are published under the Apache License 2.0.
+
+Kokoro-82M by hexgrad: https://huggingface.co/hexgrad/Kokoro-82M
+ONNX conversion: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+Misaki: https://github.com/hexgrad/misaki
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+Model SHA-256:
+fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478

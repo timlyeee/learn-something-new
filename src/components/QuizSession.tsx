@@ -1,8 +1,8 @@
-import { X, SpeakerHigh, Trophy, Plant } from "@phosphor-icons/react";
+import { X, Trophy, Plant } from "@phosphor-icons/react";
 import { useExerciseSession } from "../features/exercises/useExerciseSession";
 import SoundEffectsToggle from "../features/exercises/components/SoundEffectsToggle";
 import type { Question, QuizResult } from "../lib/quiz";
-import { speak } from "../lib/speech";
+import PronunciationButton from "./PronunciationButton";
 
 export default function QuizSession({
   title,
@@ -133,12 +133,7 @@ export default function QuizSession({
         </span>
         <div className="exercise-question-heading">
           <h2 className="question-title">{question.hint}</h2>
-          <button
-            className="sound-button"
-            onClick={() => speak(question.speak)}
-          >
-            <SpeakerHigh size={16} weight="regular" /> 听一听
-          </button>
+          <PronunciationButton text={question.speak} />
         </div>
         <div className="question-prompt" lang="ja">
           {question.prompt}

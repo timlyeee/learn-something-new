@@ -31,6 +31,19 @@
 - 用户自行对照，可直接继续下一题。默写完成记为学习活动，不计关卡星级。
 - 手机进入答题后，顶部显示退出及题数，底部保留提交或继续。默写方格随可用高度调整，揭晓时在原笔迹旁展示假名和联想词。闯关中的临摹提示与画布并排，选择题、配对题和手写自评可在同一屏操作。
 
+## 离线发音
+
+- 默写、学习卡、假名表、关卡预览和练习共用一个播放入口。平片假名及同音字形共享音频，配对题依次播放每个字的读音。
+- 所有内置假名和词语随安装包提供发音。语音播放失败时，可在原处重试。切换题目或离开页面会停止正在播放的语音。
+- 测试检查每个内置发音入口对应的音频文件，新增教材时补齐资源后才能通过覆盖检查。
+- 内置发音以真人录音为主，缺少真人录音的内容使用预先生成的日语语音。素材出处见 [真人录音署名](../public/japanese-audio/ATTRIBUTION.txt) 和 [预生成语音说明](../public/japanese-audio/KOKORO.txt)。
+
+### 更新发音资源
+
+优先将录音放入 `public/japanese-audio/`，在 `src/data/japaneseAudio.json` 中按所朗读的原文登记相对于 `public/` 的路径，并在音频目录保留来源。可用 `npm run prebuild` 检查教材音频覆盖。
+
+需要预生成音频时，运行 `npx tsx scripts/collect-pronunciation.ts artifacts/pronunciation-corpus.json` 提取教材语料。将 [Kokoro ONNX 模型](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) 的 `onnx/model_quantized.onnx`（保存为 `model.onnx`）、`voices/jf_alpha.bin` 和 `tokenizer.json` 放在同一目录。使用装有 ONNX Runtime、Misaki 日语前端和 UniDic 的 Python 3.12 环境运行 `python scripts/generate-pronunciation.py artifacts/pronunciation-corpus.json <模型目录>`，需要 FFmpeg 可执行文件。生成脚本只补充清单缺少的文本。安装包只包含最终的 MP3。
+
 ## 数据与生成
 
 - 使用判别联合类型分别描述选择题、手写题和配对题，组件不得依赖无关题型字段。

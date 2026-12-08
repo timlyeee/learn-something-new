@@ -33,3 +33,14 @@ export function parseCourses(value: unknown): Course[] {
     };
   });
 }
+
+export function courseDialogueSpeech(dialogue: Course["dialogue"]): string[] {
+  return dialogue
+    .split("\n")
+    .filter((_, index) => index % 2 === 0)
+    .map((line) => line.trim().replace(/^[A-Z][:：]\s*/, ""));
+}
+
+export function courseCardSpeech(card: Card): string {
+  return card.kind === "grammar" ? (card.example ?? card.front) : card.front;
+}

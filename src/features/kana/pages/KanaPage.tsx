@@ -8,7 +8,7 @@ import {
   type Level,
   type Script,
 } from "../data/kana";
-import { speak } from "../../../lib/speech";
+import PronunciationButton from "../../../components/PronunciationButton";
 import type { QuizResult } from "../../../lib/quiz";
 import { useBack } from "../../../lib/back";
 import type { KanaCardTarget } from "../../../data/knowledgeCards";
@@ -100,17 +100,17 @@ export default function Kana({
             ? kanaWords
                 .filter((w) => w.script === script)
                 .map((w) => (
-                  <button
+                  <PronunciationButton
                     className="word-preview"
                     key={w.text}
-                    onClick={() => speak(w.text)}
+                    text={w.text}
                   >
                     <ruby lang="ja">
                       {w.text}
                       <rt>{w.romaji}</rt>
                     </ruby>
                     <span>{w.meaning}</span>
-                  </button>
+                  </PronunciationButton>
                 ))
             : kana
                 .filter((k) => selected.rows.includes(k.row))
@@ -121,27 +121,27 @@ export default function Kana({
                       : undefined;
                   return origin ? (
                     <div className="kana-story" key={k.hiragana}>
-                      <button
+                      <PronunciationButton
                         className="kana-story-glyph"
-                        onClick={() => speak(k[script])}
+                        text={k[script]}
                       >
                         {k[script]}
                         <small>{k.reading}</small>
-                      </button>
+                      </PronunciationButton>
                       <div className="kana-story-body">
                         <strong>源自「{origin.source}」</strong>
                         <p>{origin.story}</p>
                       </div>
                     </div>
                   ) : (
-                    <button
+                    <PronunciationButton
                       className="kana"
                       key={k.hiragana}
-                      onClick={() => speak(k[script])}
+                      text={k[script]}
                     >
                       {k[script]}
                       <small>{k.reading}</small>
-                    </button>
+                    </PronunciationButton>
                   );
                 })}
         </div>
@@ -286,17 +286,15 @@ export default function Kana({
           </div>
           <div className="kana-grid">
             {kana.map((k) => (
-              <button
+              <PronunciationButton
                 className="kana"
                 key={k.hiragana}
-                onClick={() => {
-                  speak(k[script]);
-                  activity();
-                }}
+                text={k[script]}
+                onPlay={activity}
               >
                 {k[script]}
                 <small>{k.reading}</small>
-              </button>
+              </PronunciationButton>
             ))}
           </div>
           <p className="notice">

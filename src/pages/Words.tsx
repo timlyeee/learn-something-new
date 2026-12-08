@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { SpeakerHigh, Plant } from "@phosphor-icons/react";
+import { Plant } from "@phosphor-icons/react";
 import { words } from "../data/content";
-import { speak } from "../lib/speech";
+import PronunciationButton from "../components/PronunciationButton";
 import type { Progress } from "../types";
 export default function Words({
   progress,
@@ -44,9 +44,7 @@ export default function Words({
       <div className="study-card">
         <span className="eyebrow">VOCABULARY PRACTICE</span>
         <div className="big-word">{word.text}</div>
-        <button className="link" onClick={() => speak(word.text)}>
-          <SpeakerHigh size={16} weight="regular" /> 听发音
-        </button>
+        <PronunciationButton text={word.text} className="link" label="听发音" />
         <div className={`review-reveal ${revealed ? "" : "hidden"}`}>
           <p>
             {word.reading} · {word.meaning}

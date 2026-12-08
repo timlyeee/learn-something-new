@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Eraser, SpeakerHigh, X } from "@phosphor-icons/react";
+import { Check, Eraser, X } from "@phosphor-icons/react";
+import PronunciationButton from "../../../components/PronunciationButton";
 import type { Script } from "../data/kana";
 import { buildDictationRound } from "../domain/dictation";
 import KanaWritingPad from "./KanaWritingPad";
@@ -17,26 +18,19 @@ export default function KanaDictation({
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<"empty" | "writing" | "revealed">("empty");
   const [padVersion, setPadVersion] = useState(0);
-  const [played, setPlayed] = useState(false);
-  const [audioError, setAudioError] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
   const playButton = useRef<HTMLButtonElement>(null);
   const question = round[index];
   const scriptName = script === "hiragana" ? "平假名" : "片假名";
   const revealed = phase === "revealed";
 
   useEffect(() => {
-    return () => audioRef.current?.pause();
-  }, []);
+    if (index > 0) playButton.current?.focus();
+  }, [index]);
 
   function next() {
-    audioRef.current?.pause();
     setPhase("empty");
-    setPlayed(false);
-    setAudioError(false);
     setIndex(index + 1);
     if (index + 1 === round.length) onComplete();
-    else playButton.current?.focus();
   }
 
   if (!question)
@@ -67,22 +61,6 @@ export default function KanaDictation({
       </section>
     );
 
-  function play(reading: string) {
-    const audio = (audioRef.current ??= new Audio());
-    const source = `${import.meta.env.BASE_URL}kana-dictation/${reading}.mp3`;
-    if (audio.getAttribute("src") !== source || audio.error) audio.src = source;
-    else audio.currentTime = 0;
-    setAudioError(false);
-    void audio.play().then(
-      () => setPlayed(true),
-      (error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError")
-          return;
-        setAudioError(true);
-      },
-    );
-  }
-
   return (
     <section className="quiz-card exercise-screen kana-dictation">
       <div className="quiz-top">
@@ -100,20 +78,12 @@ export default function KanaDictation({
         </span>
       </div>
       <div className="exercise-body">
-        <button
+        <PronunciationButton
           ref={playButton}
-          type="button"
-          className="sound-button"
-          onClick={() => play(question.reading)}
-        >
-          <SpeakerHigh size={20} aria-hidden="true" />
-          {played ? "重听读音" : "播放读音"}
-        </button>
-        {audioError && (
-          <p role="alert" className="notice error">
-            读音播放失败，请点按钮重试。
-          </p>
-        )}
+          text={question.glyph}
+          label="播放读音"
+          replayLabel="重听读音"
+        />
 
         <div className="kana-dictation-workspace" data-revealed={revealed}>
           <KanaWritingPad

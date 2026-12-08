@@ -13,7 +13,7 @@ interface KanaQuestionBase {
   id: string;
   sectionId: KanaExerciseSectionId;
   hint: string;
-  speak: string;
+  speak: string | readonly string[];
   answer: string;
   explanation: string;
   revealText?: string;

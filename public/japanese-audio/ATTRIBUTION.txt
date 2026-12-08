@@ -1,0 +1,44 @@
+The human recordings below were sourced from Kitsunebi's edition of
+Lingua Libre and Kanji alive, licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+https://www.kitsunebi.study/licenses/#audio
+https://www.kitsunebi.study/audio/manifest.json
+
+Kitsunebi trimmed and normalized the recordings. LearnNew added short pauses
+and re-encoded the clips as MP3.
+
+Packaged filename | lesson text | speaker/source | original recording
+0d6a3f1b9aaf4ade.mp3 | 一つ | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+124d60580dfa9072.mp3 | あめ | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+125aeadf27b0459b.mp3 | こんにちは | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF.wav&oldid=1283604255
+14b31fd94b35c411.mp3 | 音楽 | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+20c644122287a484.mp3 | すみません | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%99%E3%81%BF%E3%81%BE%E3%81%9B%E3%82%93.wav&oldid=1289168366
+226fdde702803813.mp3 | 好き | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+2c61ff462011cf8b.mp3 | び | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B3.wav&oldid=1289169459
+2d35a5a9753e27d9.mp3 | ねこ/ネコ | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AD%E3%81%93.wav&oldid=1288838250
+2f8267a89ad55e6b.mp3 | そら | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+2fbe4700340b0870.mp3 | ぞ | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9E.wav&oldid=1289168398
+3265cdd08afe9532.mp3 | 何 | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+327b54d04f71f212.mp3 | みず/水 | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+47c5e1a8b9f3dd16.mp3 | やま | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%84%E3%81%BE.wav&oldid=1289151802
+53e5e276999d5674.mp3 | 駅 | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+53f24f734e7083e2.mp3 | 私 | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8F%E3%81%9F%E3%81%97.wav&oldid=1288810487
+569f2d21da61db30.mp3 | 大丈夫 | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+5773be7d3dedf7cb.mp3 | ありがとう | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86.wav&oldid=1289617588
+6eb4beb351ba4dd8.mp3 | ば | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B0.wav&oldid=1289151782
+740c087eef0f0eed.mp3 | ほし | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BB%E3%81%97.wav&oldid=1289169487
+83e3e6bb20d612f7.mp3 | ど | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A9.wav&oldid=1289151728
+88e568182d225119.mp3 | タクシー | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC.wav&oldid=1289089471
+8b53bf6f987a8b5b.mp3 | だ | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A0.wav&oldid=1288820164
+93015cdfdcb0f67a.mp3 | 友達 | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+a01669e6ccf908c0.mp3 | ご | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%94.wav&oldid=1288807582
+a2e54fdcf32b8cea.mp3 | で | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A7.wav&oldid=1289090036
+ac780dba391b7b18.mp3 | いぬ | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%AC.wav&oldid=1288810423
+af4ffebc6c4839d1.mp3 | 何時 | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+b0a1eab5f902df03.mp3 | はな | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+bb782cf87667ea09.mp3 | コーヒー | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC.wav&oldid=1283541572
+bf6267da6077b6be.mp3 | 時間 | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
+bfb06973c3079797.mp3 | じ | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%98.wav&oldid=1288838222
+e151cb2b11718049.mp3 | ケーキ | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%B1%E3%83%BC%E3%82%AD.wav&oldid=1288832662
+e3b21956ce958d25.mp3 | が | Fukujinzuke | https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8C.wav&oldid=1288810434
+e63c54d663b81778.mp3 | くるま | Kanji alive (native Japanese speakers, not named by the source) | https://media.kanjialive.com/examples_audio/audio-opus.zip
