@@ -104,7 +104,7 @@ export default function QuizSession({
       </section>
     );
   return (
-    <section className="quiz-card">
+    <section className="quiz-card exercise-screen">
       <div className="quiz-top">
         <button
           className="link"
@@ -127,42 +127,47 @@ export default function QuizSession({
           onToggle={toggleSoundEffects}
         />
       </div>
-      <span className="eyebrow">
-        {practice ? "错题巩固" : title} · {subtitle}
-      </span>
-      <h2 className="question-title">{question.hint}</h2>
-      <div className="question-prompt" lang="ja">
-        {question.prompt}
-      </div>
-      <button className="sound-button" onClick={() => speak(question.speak)}>
-        <SpeakerHigh size={16} weight="regular" /> 听一听
-      </button>
-      <div className="answer-grid">
-        {question.options.map((option, optionIndex) => (
+      <div className="exercise-body" key={question.id}>
+        <span className="eyebrow">
+          {practice ? "错题巩固" : title} · {subtitle}
+        </span>
+        <div className="exercise-question-heading">
+          <h2 className="question-title">{question.hint}</h2>
           <button
-            key={option}
-            disabled={selected !== null}
-            className={`answer-option ${selected !== null && option === question.answer ? "is-correct" : selected === option ? "is-wrong" : ""}`}
-            onClick={() => answer(option)}
+            className="sound-button"
+            onClick={() => speak(question.speak)}
           >
-            <span className="option-number">{optionIndex + 1}</span>
-            {option}
+            <SpeakerHigh size={16} weight="regular" /> 听一听
           </button>
-        ))}
+        </div>
+        <div className="question-prompt" lang="ja">
+          {question.prompt}
+        </div>
+        <div className="answer-grid">
+          {question.options.map((option, optionIndex) => (
+            <button
+              key={option}
+              disabled={selected !== null}
+              className={`answer-option ${selected !== null && option === question.answer ? "is-correct" : selected === option ? "is-wrong" : ""}`}
+              onClick={() => answer(option)}
+            >
+              <span className="option-number">{optionIndex + 1}</span>
+              {option}
+            </button>
+          ))}
+        </div>
       </div>
-      <div
-        className={`answer-feedback ${selected !== null ? (correct ? "good" : "retry") : ""}`}
-        role="status"
-      >
-        {selected !== null ? (
-          <>
+      <div className="exercise-footer">
+        {selected !== null && (
+          <div
+            className={`answer-feedback ${correct ? "good" : "retry"}`}
+            role="status"
+          >
             <strong>
               {correct ? "✓ 答对了！" : `再记一次：${question.answer}`}
             </strong>
             <p>{question.explanation}</p>
-          </>
-        ) : (
-          <p>选出你的答案，再继续下一题。</p>
+          </div>
         )}
         <button className="primary" disabled={selected === null} onClick={next}>
           {index + 1 === questions.length ? "查看成绩" : "继续 →"}

@@ -95,9 +95,11 @@ export default function KanaMatchingQuestion({
           ))}
         </div>
       </div>
-      <p className="kana-match-status" role="status">
-        {status}
-      </p>
+      {!disabled && (
+        <p className="kana-match-status" role="status">
+          {status}
+        </p>
+      )}
     </div>
   );
 }

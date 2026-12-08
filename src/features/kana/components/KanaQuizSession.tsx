@@ -145,7 +145,7 @@ export default function KanaQuizSession({
     );
 
   return (
-    <section className="quiz-card kana-quiz-card">
+    <section className="quiz-card exercise-screen kana-quiz-card">
       <div className="quiz-top">
         <button
           className="link"
@@ -169,89 +169,90 @@ export default function KanaQuizSession({
         />
       </div>
 
-      <div className="kana-section-steps" aria-label="练习部分">
-        {sectionTitles.map((sectionTitle, sectionIndex) => (
-          <span
-            key={sectionTitle}
-            className={
-              sectionIndex < activeSection
-                ? "is-complete"
-                : sectionIndex === activeSection
-                  ? "is-current"
-                  : ""
-            }
-            aria-current={sectionIndex === activeSection ? "step" : undefined}
-          >
-            <i>{sectionIndex + 1}</i>
-            {sectionTitle}
-          </span>
-        ))}
-      </div>
+      <div className="exercise-body" key={question.id}>
+        <div className="kana-section-steps" aria-label="练习部分">
+          {sectionTitles.map((sectionTitle, sectionIndex) => (
+            <span
+              key={sectionTitle}
+              className={
+                sectionIndex < activeSection
+                  ? "is-complete"
+                  : sectionIndex === activeSection
+                    ? "is-current"
+                    : ""
+              }
+              aria-current={sectionIndex === activeSection ? "step" : undefined}
+            >
+              <i>{sectionIndex + 1}</i>
+              {sectionTitle}
+            </span>
+          ))}
+        </div>
 
-      <span className="eyebrow">
-        {practice ? "错题巩固" : title} · {subtitle}
-      </span>
-      <div className="kana-section-heading">
-        <span>
-          第 {activeSection + 1} / {sectionTitles.length} 部分
+        <span className="eyebrow">
+          {practice ? "错题巩固" : title} · {subtitle}
         </span>
-        <h2>{sectionTitle}</h2>
-        <p>{sectionDescription}</p>
-      </div>
-      <h3 className="question-title">{question.hint}</h3>
-      <button className="sound-button" onClick={() => speak(question.speak)}>
-        <SpeakerHigh size={16} weight="regular" /> 听一听
-      </button>
+        <div className="kana-section-heading">
+          <span>
+            第 {activeSection + 1} / {sectionTitles.length} 部分
+          </span>
+          <h2>{sectionTitle}</h2>
+          <p>{sectionDescription}</p>
+        </div>
+        <div className="exercise-question-heading">
+          <h3 className="question-title">{question.hint}</h3>
+          <button
+            className="sound-button"
+            onClick={() => speak(question.speak)}
+          >
+            <SpeakerHigh size={16} weight="regular" /> 听一听
+          </button>
+        </div>
 
-      {question.kind === "kana-writing" ? (
-        <KanaWritingQuestion
-          key={question.id}
-          question={question}
-          disabled={answered}
-          onAnswer={answerSelfCheck}
-        />
-      ) : question.kind === "kana-matching" ? (
-        <KanaMatchingQuestion
-          key={question.id}
-          question={question}
-          disabled={answered}
-          onAnswer={answerSelfCheck}
-        />
-      ) : (
-        <KanaChoiceQuestion
-          question={question}
-          selected={selected}
-          onSelect={answer}
-        />
-      )}
-
-      <div
-        className={`answer-feedback ${answered ? (correct ? "good" : "retry") : ""}`}
-        role="status"
-      >
-        {answered ? (
-          <>
-            <strong>
-              {correct ? "✓ 完成了！" : `再记一次：${question.answer}`}
-            </strong>
-            <p>{question.explanation}</p>
-            {question.revealText && (
-              <p className="kana-word-reveal">{question.revealText}</p>
-            )}
-          </>
+        {question.kind === "kana-writing" ? (
+          <KanaWritingQuestion
+            key={question.id}
+            question={question}
+            disabled={answered}
+            onAnswer={answerSelfCheck}
+          />
+        ) : question.kind === "kana-matching" ? (
+          <KanaMatchingQuestion
+            key={question.id}
+            question={question}
+            disabled={answered}
+            onAnswer={answerSelfCheck}
+          />
         ) : (
-          <p>
-            {question.kind === "kana-writing"
-              ? "先在方格中书写，再对照答案完成自评。"
-              : question.kind === "kana-matching"
-                ? "完成全部配对后即可继续。"
-                : "选出你的答案，再继续下一题。"}
-          </p>
+          <KanaChoiceQuestion
+            question={question}
+            selected={selected}
+            onSelect={answer}
+          />
         )}
-        <button className="primary" disabled={!answered} onClick={next}>
-          {index + 1 === questions.length ? "查看成绩" : "继续 →"}
-        </button>
       </div>
+
+      {(answered || question.kind !== "kana-writing") && (
+        <div className="exercise-footer">
+          {answered && (
+            <div
+              className={`answer-feedback ${correct ? "good" : "retry"}`}
+              role="status"
+            >
+              <strong>
+                {correct ? "✓ 完成了！" : `再记一次：${question.answer}`}
+              </strong>
+              <p>{question.explanation}</p>
+              {question.revealText && (
+                <p className="kana-word-reveal">{question.revealText}</p>
+              )}
+            </div>
+          )}
+          <button className="primary" disabled={!answered} onClick={next}>
+            {index + 1 === questions.length ? "查看成绩" : "继续 →"}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

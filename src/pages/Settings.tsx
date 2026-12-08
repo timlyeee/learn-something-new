@@ -116,6 +116,12 @@ export default function Settings({
           {status}
         </div>
       </form>
+      <p className="muted">
+        假名默写录音由 Fukujinzuke 为 Lingua Libre 录制，取自 Kitsunebi
+        整理版，按
+        <a href="https://creativecommons.org/licenses/by/4.0/"> CC BY 4.0 </a>
+        授权。
+      </p>
     </>
   );
 }

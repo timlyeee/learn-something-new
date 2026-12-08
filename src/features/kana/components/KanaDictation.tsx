@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Eraser, SpeakerHigh } from "@phosphor-icons/react";
+import { Check, Eraser, SpeakerHigh, X } from "@phosphor-icons/react";
 import type { Script } from "../data/kana";
 import { buildDictationRound } from "../domain/dictation";
 import KanaWritingPad from "./KanaWritingPad";
@@ -84,45 +84,53 @@ export default function KanaDictation({
   }
 
   return (
-    <section className="quiz-card kana-dictation">
+    <section className="quiz-card exercise-screen kana-dictation">
       <div className="quiz-top">
-        <button type="button" className="link" onClick={onExit}>
-          返回五十音
+        <button
+          type="button"
+          className="link"
+          onClick={onExit}
+          aria-label="返回五十音"
+        >
+          <X size={20} aria-hidden="true" />
         </button>
+        <h1>{scriptName}听音默写</h1>
         <span aria-label={`第 ${index + 1} 题，共 ${round.length} 题`}>
           {index + 1} / {round.length}
         </span>
       </div>
-      <h1>听音默写</h1>
-      <p className="muted">{scriptName} · 听后在方格里手写</p>
-      <button
-        ref={playButton}
-        type="button"
-        className="sound-button"
-        onClick={() => play(question.reading)}
-      >
-        <SpeakerHigh size={20} aria-hidden="true" />
-        {played ? "重听读音" : "播放读音"}
-      </button>
-      {audioError && (
-        <p role="alert" className="notice error">
-          读音播放失败，请点按钮重试。
-        </p>
-      )}
+      <div className="exercise-body">
+        <button
+          ref={playButton}
+          type="button"
+          className="sound-button"
+          onClick={() => play(question.reading)}
+        >
+          <SpeakerHigh size={20} aria-hidden="true" />
+          {played ? "重听读音" : "播放读音"}
+        </button>
+        {audioError && (
+          <p role="alert" className="notice error">
+            读音播放失败，请点按钮重试。
+          </p>
+        )}
 
-      <div className="kana-dictation-workspace" data-revealed={revealed}>
-        <KanaWritingPad
-          key={`${index}-${padVersion}`}
-          label="默写方格"
-          disabled={revealed}
-          onInk={() => setPhase("writing")}
-        />
-        <div className="kana-dictation-feedback" role="status">
-          {revealed && <DictationAnswer question={question} script={script} />}
+        <div className="kana-dictation-workspace" data-revealed={revealed}>
+          <KanaWritingPad
+            key={`${index}-${padVersion}`}
+            label="默写方格"
+            disabled={revealed}
+            onInk={() => setPhase("writing")}
+          />
+          <div className="kana-dictation-feedback" role="status">
+            {revealed && (
+              <DictationAnswer question={question} script={script} />
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="kana-writing-controls">
+      <div className="exercise-footer kana-writing-controls">
         {revealed ? (
           <button type="button" className="primary" onClick={next}>
             {index + 1 === round.length ? "完成本轮" : "下一题"}

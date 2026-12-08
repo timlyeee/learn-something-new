@@ -139,8 +139,18 @@
   font-size: 32px;
 }
 
+.kana-guided-workspace {
+  display: grid;
+  grid-template-columns: minmax(72px, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 560px);
+  margin: 0 auto 5px;
+}
+
 .kana-stroke-guide {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -155,8 +165,8 @@
 }
 
 .kana-stroke-guide svg {
-  width: 96px;
-  height: 96px;
+  width: min(100%, 96px);
+  height: auto;
 }
 
 .kana-stroke-guide text {
@@ -269,13 +279,9 @@
   margin-bottom: 12px;
 }
 
-.kana-dictation .quiz-top .link {
-  min-height: 44px;
-  font-size: 14px;
-}
-
 .kana-dictation h1 {
   margin: 0;
+  font-size: 20px;
 }
 
 .kana-dictation .sound-button {
@@ -285,9 +291,13 @@
 .kana-dictation-workspace {
   position: relative;
   display: grid;
-  align-items: stretch;
+  align-items: center;
   gap: 18px;
   margin-bottom: 18px;
+}
+
+.kana-dictation-workspace[data-revealed="true"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .kana-dictation .kana-writing-pad {
@@ -304,11 +314,6 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   background: var(--surface-2);
-}
-
-.kana-dictation-answer h2,
-.kana-dictation-answer h3 {
-  margin: 0;
 }
 
 .kana-dictation-glyph {
@@ -342,12 +347,6 @@
   border-radius: var(--radius-sm);
   background: var(--highlight);
   color: var(--ink);
-}
-
-@media (min-width: 620px) {
-  .kana-dictation-workspace[data-revealed="true"] {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 .kana-matching-question {
@@ -443,17 +442,18 @@
   }
 }
 
-@media (max-width: 720px) {
-  .kana-section-steps {
-    display: flex;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    scroll-snap-type: x proximity;
+@media (max-width: 850px) {
+  .kana-section-steps,
+  .kana-section-heading,
+  .kana-quiz-card .exercise-body > .eyebrow {
+    display: none;
   }
 
-  .kana-section-steps > span {
-    min-width: 118px;
-    scroll-snap-align: start;
+  .kana-question-prompt {
+    min-height: 0;
+    margin: 0;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
   }
 
   .kana-question-prompt.is-kana {
@@ -472,17 +472,129 @@
     grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
     gap: 8px;
   }
-}
 
-@media (max-width: 430px) {
-  .kana-writing-controls .secondary,
-  .kana-writing-controls .primary {
-    flex: 1 1 120px;
+  .kana-matching-question,
+  .kana-choice-grid,
+  .kana-writing-question {
+    margin-top: 0;
+  }
+
+  .kana-match-column {
+    grid-auto-rows: minmax(44px, 1fr);
+    gap: 8px;
   }
 
   .kana-match-column button {
-    padding: 8px;
+    min-height: 44px;
+    padding: 4px 8px;
     font-size: 19px;
+  }
+
+  .kana-match-status {
+    min-height: 0;
+    margin-top: 8px;
+  }
+
+  .kana-writing-question {
+    gap: 8px;
+  }
+
+  .kana-writing-reading strong {
+    font-size: 22px;
+  }
+
+  .kana-stroke-guide {
+    gap: 4px;
+    min-height: 0;
+    padding: 6px;
+    text-align: center;
+  }
+
+  .kana-guided-workspace .kana-writing-pad {
+    width: min(
+      100%,
+      clamp(
+        112px,
+        100dvh - 328px - env(safe-area-inset-top) - env(safe-area-inset-bottom),
+        350px
+      )
+    );
+  }
+
+  .kana-writing-controls > button,
+  .kana-writing-review > button {
+    flex: 1;
+    gap: 4px;
+    padding: 7px 6px;
+    white-space: nowrap;
+  }
+
+  .kana-writing-review {
+    gap: 6px 8px;
+    padding: 6px 8px;
+  }
+
+  .kana-writing-review p {
+    font-size: 13px;
+  }
+
+  .kana-writing-review p strong {
+    font-size: 18px;
+  }
+
+  .kana-dictation .quiz-top {
+    margin-bottom: 0;
+  }
+
+  .kana-dictation h1 {
+    font-size: 17px;
+  }
+
+  .kana-dictation .sound-button,
+  .kana-dictation-workspace {
+    margin: 0;
+  }
+
+  .kana-dictation-workspace {
+    gap: 10px;
+  }
+
+  .kana-dictation .kana-writing-pad {
+    width: min(
+      100%,
+      clamp(
+        136px,
+        100dvh - 192px - env(safe-area-inset-top) - env(safe-area-inset-bottom),
+        340px
+      )
+    );
+  }
+
+  .kana-dictation-answer {
+    padding: 8px;
+    line-height: 1.35;
+  }
+
+  .kana-dictation-answer h2,
+  .kana-dictation-answer h3,
+  .kana-dictation-answer .muted {
+    font-size: 13px;
+  }
+
+  .kana-dictation-glyph {
+    margin-bottom: 4px;
+  }
+
+  .kana-dictation-glyph strong {
+    font-size: 42px;
+  }
+
+  .kana-dictation-word {
+    gap: 2px 7px;
+  }
+
+  .kana-dictation-word strong {
+    font-size: 18px;
   }
 }
 

@@ -1,7 +1,56 @@
-These clips were synthesized from individual Japanese katakana with Open JTalk
-via pyopenjtalk-plus 0.4.1.post10, then trimmed and normalized with FFmpeg.
+Japanese kana pronunciation, spoken and recorded by Fukujinzuke for Lingua Libre.
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
 
-HTS Voice “Mei” (mei_normal), released by the MMDAgent Project Team.
-Copyright (c) 2009–2013 Nagoya Institute of Technology, Department of Computer Science.
-https://www.mmdagent.jp/
-Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
+Sourced from the Kitsunebi edition of the Wikimedia Commons recordings.
+Kitsunebi trimmed silence, evened out loudness and converted the original recordings to MP3.
+LearnNew added short pauses at the start and end and re-encoded the clips as MP3.
+Kitsunebi credits: https://www.kitsunebi.study/licenses/#audio
+Source manifest: https://www.kitsunebi.study/audio/manifest.json
+
+Packaged filename, kana and pinned Wikimedia Commons source:
+a.mp3  あ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82.wav&oldid=1283584846
+chi.mp3  ち  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A1.wav&oldid=1283611111
+e.mp3  え  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%88.wav&oldid=1283599139
+fu.mp3  ふ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B5.wav&oldid=1283605351
+ha.mp3  は  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AF.wav&oldid=1283593624
+he.mp3  へ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B8.wav&oldid=1283601466
+hi.mp3  ひ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B2.wav&oldid=1283604836
+ho.mp3  ほ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BB.wav&oldid=1288804898
+i.mp3  い  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84.wav&oldid=1289619605
+ka.mp3  か  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B.wav&oldid=1283597255
+ke.mp3  け  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%91.wav&oldid=1288807586
+ki.mp3  き  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D.wav&oldid=1283583324
+ko.mp3  こ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%93.wav&oldid=1283603928
+ku.mp3  く  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8F.wav&oldid=1283610673
+ma.mp3  ま  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BE.wav&oldid=1288810469
+me.mp3  め  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%81.wav&oldid=1283605640
+mi.mp3  み  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BF.wav&oldid=1288807597
+mo.mp3  も  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%82.wav&oldid=1283611127
+mu.mp3  む  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%80.wav&oldid=1288823874
+n.mp3  ん  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%93.wav&oldid=1283611142
+na.mp3  な  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AA.wav&oldid=1283601130
+ne.mp3  ね  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AD.wav&oldid=1283611120
+ni.mp3  に  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%83%8B.wav&oldid=1289156632
+no.mp3  の  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AE.wav&oldid=1283592340
+nu.mp3  ぬ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AC.wav&oldid=1288820163
+o.mp3  お  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8A.wav&oldid=1283597864
+ra.mp3  ら  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%89.wav&oldid=1288810472
+re.mp3  れ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8C.wav&oldid=1288807625
+ri.mp3  り  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8A.wav&oldid=1288820179
+ro.mp3  ろ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8D.wav&oldid=1288807629
+ru.mp3  る  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8B.wav&oldid=1288807616
+sa.mp3  さ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%95.wav&oldid=1283610676
+se.mp3  せ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9B.wav&oldid=1288810448
+shi.mp3  し  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%97.wav&oldid=1283586891
+so.mp3  そ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9D.wav&oldid=1288818236
+su.mp3  す  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%99.wav&oldid=1283610683
+ta.mp3  た  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9F.wav&oldid=1288804868
+te.mp3  て  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A6.wav&oldid=1283587414
+to.mp3  と  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A8.wav&oldid=1283597404
+tsu.mp3  つ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A4.wav&oldid=1288804872
+u.mp3  う  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%86.wav&oldid=1283611643
+wa.mp3  わ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8F.wav&oldid=1283587134
+ya.mp3  や  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%84.wav&oldid=1283601632
+yo.mp3  よ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%88.wav&oldid=1288807601
+yu.mp3  ゆ  https://commons.wikimedia.org/w/index.php?title=File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%86.wav&oldid=1288820176
