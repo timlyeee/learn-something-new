@@ -36,19 +36,28 @@ describe("假名逐笔判定", () => {
         ],
         first,
         length,
+        "guided",
       ),
     ).toBe(true);
-    expect(matchesStroke([first[0]], first, length)).toBe(false);
-    expect(matchesStroke([...first].reverse(), first, length)).toBe(false);
+    expect(matchesStroke([first[0]], first, length, "guided")).toBe(false);
+    expect(matchesStroke([...first].reverse(), first, length, "guided")).toBe(
+      false,
+    );
     expect(
       matchesStroke(
         first.map(({ x, y }) => ({ x, y: y + 20 })),
         first,
         length,
+        "guided",
       ),
     ).toBe(false);
     expect(
-      matchesStroke([first[0], { x: 45, y: 42 }, first[4]], first, length),
+      matchesStroke(
+        [first[0], { x: 45, y: 42 }, first[4]],
+        first,
+        length,
+        "guided",
+      ),
     ).toBe(false);
   });
 
@@ -58,8 +67,40 @@ describe("假名逐笔判定", () => {
       { x: 28, y: 21 },
       { x: 31, y: 22 },
     ];
-    expect(matchesStroke(dash, dash, Math.hypot(6, 2))).toBe(true);
-    expect(matchesStroke([...dash].reverse(), dash, Math.hypot(6, 2))).toBe(
+    for (const mode of ["guided", "dictation"] as const) {
+      expect(matchesStroke(dash, dash, Math.hypot(6, 2), mode)).toBe(true);
+      expect(
+        matchesStroke([...dash].reverse(), dash, Math.hypot(6, 2), mode),
+      ).toBe(false);
+    }
+  });
+
+  it("默写接受偏移、缩短和轻微抖动的同一笔，临摹仍按底稿位置判定", () => {
+    const smaller = first.map(({ x, y }, index) => ({
+      x: 45 + (x - 45) * 0.55,
+      y: y + 16 + (index % 2) * 3,
+    }));
+    expect(matchesStroke(smaller, first, length, "dictation")).toBe(true);
+    expect(matchesStroke(smaller, first, length, "guided")).toBe(false);
+    expect(
+      matchesStroke([...smaller].reverse(), first, length, "dictation"),
+    ).toBe(false);
+  });
+
+  it("默写仍会拒绝点按、错位过远、方向错误和用直线代替明显拐弯", () => {
+    const corner = [
+      { x: 20, y: 20 },
+      { x: 40, y: 20 },
+      { x: 60, y: 20 },
+      { x: 60, y: 40 },
+      { x: 60, y: 60 },
+    ];
+    expect(matchesStroke([first[0]], first, length, "dictation")).toBe(false);
+    const farAway = first.map(({ x, y }) => ({ x, y: y + 30 }));
+    expect(matchesStroke(farAway, first, length, "dictation")).toBe(false);
+    const vertical = first.map(({ x }) => ({ x: 45, y: x - 10 }));
+    expect(matchesStroke(vertical, first, length, "dictation")).toBe(false);
+    expect(matchesStroke([corner[0], corner[4]], corner, 80, "dictation")).toBe(
       false,
     );
   });

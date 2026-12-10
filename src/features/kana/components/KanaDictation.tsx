@@ -90,6 +90,7 @@ export default function KanaDictation({
           <KanaWritingPad
             key={`${index}-${padVersion}`}
             glyph={question.glyph}
+            mode="dictation"
             label="默写方格"
             disabled={revealed}
             onProgress={setProgress}

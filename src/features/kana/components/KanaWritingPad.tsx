@@ -5,17 +5,20 @@ import {
   strokeSamples,
   strokesFor,
   type Point,
+  type WritingMode,
 } from "../domain/strokes";
 
 export type WritingProgress = "empty" | "writing" | "complete";
 
 export default function KanaWritingPad({
   glyph,
+  mode,
   label,
   disabled,
   onProgress,
 }: {
   glyph: string;
+  mode: WritingMode;
   label: string;
   disabled: boolean;
   onProgress: (progress: WritingProgress) => void;
@@ -76,15 +79,25 @@ export default function KanaWritingPad({
     const standard = Array.from({ length: strokeSamples }, (_, index) =>
       path.getPointAtLength((length * index) / (strokeSamples - 1)),
     );
-    if (!matchesStroke(current.points, standard, length)) {
-      setFeedback("这一笔不匹配，请重写");
+    if (!matchesStroke(current.points, standard, length, mode)) {
+      setFeedback(
+        mode === "guided"
+          ? `沿淡紫色底稿重写第 ${accepted + 1} 笔`
+          : "这一笔不匹配，请重写",
+      );
       return;
     }
 
     const next = accepted + 1;
     const complete = next === paths.length;
     setAccepted(next);
-    setFeedback(complete ? "全部笔画已完成" : "这一笔正确，继续写");
+    setFeedback(
+      complete
+        ? "全部笔画已完成"
+        : mode === "guided"
+          ? `沿底稿写第 ${next + 1} 笔`
+          : "这一笔正确，继续写",
+    );
     onProgress(complete ? "complete" : "writing");
   }
 
@@ -101,17 +114,36 @@ export default function KanaWritingPad({
           onPointerCancel={cancel}
           onLostPointerCapture={cancel}
         >
+          {!locked &&
+            mode === "guided" &&
+            paths
+              .slice(accepted + 1)
+              .map((path, index) => (
+                <path
+                  className="kana-tracing-guide"
+                  key={accepted + 1 + index}
+                  d={path}
+                />
+              ))}
+          {!locked && (
+            <path
+              ref={expected}
+              className={
+                mode === "guided" ? "kana-tracing-guide is-current" : undefined
+              }
+              d={paths[accepted]}
+              visibility={mode === "dictation" ? "hidden" : undefined}
+            />
+          )}
           {paths.slice(0, accepted).map((path, index) => (
             <path className="kana-accepted-stroke" key={index} d={path} />
           ))}
-          {!locked && (
-            <path ref={expected} d={paths[accepted]} visibility="hidden" />
-          )}
           <polyline ref={tip} className="kana-live-stroke" />
         </svg>
       </div>
       <p className="kana-writing-feedback" role="status">
-        {feedback}
+        {feedback ||
+          (mode === "guided" && !locked ? "沿淡紫色底稿写第 1 笔" : "")}
       </p>
     </div>
   );

@@ -51,6 +51,7 @@ export default function KanaWritingQuestion({
         <KanaWritingPad
           key={padVersion}
           glyph={question.glyph}
+          mode="guided"
           label={"书写 " + question.reading + " 对应的假名"}
           disabled={disabled}
           onProgress={setProgress}

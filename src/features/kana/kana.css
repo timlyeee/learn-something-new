@@ -238,6 +238,7 @@
 }
 
 .kana-stroke-guide path,
+.kana-tracing-guide,
 .kana-accepted-stroke,
 .kana-live-stroke {
   fill: none;
@@ -331,6 +332,16 @@
 .kana-accepted-stroke {
   stroke: var(--ink);
   stroke-width: 4;
+}
+
+.kana-tracing-guide {
+  stroke: var(--line-strong);
+  stroke-width: 4;
+}
+
+.kana-tracing-guide.is-current {
+  stroke: var(--primary);
+  opacity: 0.5;
 }
 
 .kana-live-stroke {
