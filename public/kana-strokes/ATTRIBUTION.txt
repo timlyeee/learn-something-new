@@ -1,0 +1,12 @@
+Kana stroke paths are adapted from KanjiVG.
+Copyright 2009–2011 Ulrich Apel and KanjiVG contributors.
+Project: https://kanjivg.tagaini.net/
+Source release: https://github.com/KanjiVG/kanjivg/tree/r20250816
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+This adaptation selects the kana used in the lessons and transcribes their
+original ordered SVG paths into src/features/kana/data/kanaStrokes.json.
+The original coordinates and stroke order are preserved. The adapted data
+is available under the same CC BY-SA 3.0 license. The extraction script is
+scripts/collect-kana-strokes.py.

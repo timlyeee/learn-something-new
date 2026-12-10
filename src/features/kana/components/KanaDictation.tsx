@@ -3,7 +3,7 @@ import { Check, Eraser, X } from "@phosphor-icons/react";
 import PronunciationButton from "../../../components/PronunciationButton";
 import type { Script } from "../data/kana";
 import { buildDictationRound } from "../domain/dictation";
-import KanaWritingPad from "./KanaWritingPad";
+import KanaWritingPad, { type WritingProgress } from "./KanaWritingPad";
 
 export default function KanaDictation({
   script,
@@ -16,19 +16,20 @@ export default function KanaDictation({
 }) {
   const [round, setRound] = useState(() => buildDictationRound(script));
   const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState<"empty" | "writing" | "revealed">("empty");
+  const [progress, setProgress] = useState<WritingProgress>("empty");
+  const [revealed, setRevealed] = useState(false);
   const [padVersion, setPadVersion] = useState(0);
   const playButton = useRef<HTMLButtonElement>(null);
   const question = round[index];
   const scriptName = script === "hiragana" ? "平假名" : "片假名";
-  const revealed = phase === "revealed";
 
   useEffect(() => {
     if (index > 0) playButton.current?.focus();
   }, [index]);
 
   function next() {
-    setPhase("empty");
+    setProgress("empty");
+    setRevealed(false);
     setIndex(index + 1);
     if (index + 1 === round.length) onComplete();
   }
@@ -88,9 +89,10 @@ export default function KanaDictation({
         <div className="kana-dictation-workspace" data-revealed={revealed}>
           <KanaWritingPad
             key={`${index}-${padVersion}`}
+            glyph={question.glyph}
             label="默写方格"
             disabled={revealed}
-            onInk={() => setPhase("writing")}
+            onProgress={setProgress}
           />
           <div className="kana-dictation-feedback" role="status">
             {revealed && (
@@ -110,10 +112,10 @@ export default function KanaDictation({
             <button
               type="button"
               className="secondary"
-              disabled={phase === "empty"}
+              disabled={progress === "empty"}
               onClick={() => {
                 setPadVersion((version) => version + 1);
-                setPhase("empty");
+                setProgress("empty");
               }}
             >
               <Eraser size={18} aria-hidden="true" /> 清空
@@ -121,8 +123,8 @@ export default function KanaDictation({
             <button
               type="button"
               className="primary"
-              disabled={phase === "empty"}
-              onClick={() => setPhase("revealed")}
+              disabled={progress !== "complete"}
+              onClick={() => setRevealed(true)}
             >
               对照答案
             </button>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { resultFor } from "../../../lib/quiz";
-import { kana, levelsFor } from "../data/kana";
+import { kana, kanaWords, levelsFor } from "../data/kana";
 import { generateKanaExercises } from "./KanaExerciseGenerator";
 import { isKanaLevelUnlocked } from "./progression";
 
@@ -59,6 +59,42 @@ describe("假名脚本习题生成器", () => {
         }
       }
     }
+  });
+
+  it("片假名各关的正确词例与干扰词都含当关假名，每轮三题各用一个词", () => {
+    const vocabulary = kanaWords.filter(({ script }) => script === "katakana");
+    const levels = levelsFor("katakana").filter(({ kind }) => kind === "kana");
+    const firstWords = new Set<string>();
+    for (const level of levels) {
+      const glyphs = kana
+        .filter(({ row }) => level.rows.includes(row))
+        .map(({ katakana }) => katakana);
+      for (const random of [() => 0, fixedRandom, () => 0.99]) {
+        const questions =
+          generateKanaExercises(level, random).sections.find(
+            ({ id }) => id === "word-practice",
+          )?.questions ?? [];
+        expect(questions).toHaveLength(3);
+        expect(new Set(questions.map(({ speak }) => speak)).size).toBe(3);
+        for (const question of questions) {
+          if (!("options" in question)) throw new Error("词语应用必须提供选项");
+          expect(question.explanation).toContain("本关假名");
+          for (const option of question.options) {
+            const word = vocabulary.find(
+              (word) =>
+                (question.kind === "word-reading-to-kana"
+                  ? word.text
+                  : word.romaji) === option,
+            );
+            expect(glyphs.some((glyph) => word?.text.includes(glyph))).toBe(
+              true,
+            );
+          }
+        }
+        firstWords.add(String(questions[0].speak));
+      }
+    }
+    expect(firstWords.size).toBeGreaterThan(levels.length);
   });
 
   it("同一输入与随机源会生成稳定且不重复的题目 ID", () => {

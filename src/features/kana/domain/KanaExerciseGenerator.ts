@@ -29,7 +29,7 @@ const SECTION_META = {
   },
   "kana-writing": {
     title: "动手书写",
-    description: "跟随动画提示写出假名",
+    description: "跟着笔顺示范，一笔一画写出假名",
   },
   "kana-matching": {
     title: "配对连线",
@@ -115,6 +115,8 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       this.random,
     );
     if (!targets.length) throw new Error(`关卡 ${level.id} 没有假名内容`);
+    const glyphs = targets.map((target) => target[level.script]);
+    const words = this.wordsFor(level, glyphs);
 
     return [
       section(
@@ -143,23 +145,52 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       ),
       section(
         "word-practice",
-        Array.from({ length: 3 }, (_, index) =>
-          index % 2 === 0
-            ? this.wordReadingToKana(
-                level,
-                itemAt(this.wordsFor(level), index),
-                index,
-                "word-practice",
-              )
-            : this.wordKanaToReading(
-                level,
-                itemAt(this.wordsFor(level), index),
-                index,
-                "word-practice",
+        this.pickPracticeWords(
+          words,
+          level.script === "katakana" ? glyphs : [],
+        ).map((word, index) => {
+          const question =
+            index % 2 === 0
+              ? this.wordReadingToKana(
+                  level,
+                  word,
+                  index,
+                  "word-practice",
+                  words,
+                )
+              : this.wordKanaToReading(
+                  level,
+                  word,
+                  index,
+                  "word-practice",
+                  words,
+                );
+          if (level.script === "katakana") {
+            const present = [
+              ...new Set(
+                [...word.text].filter((glyph) => glyphs.includes(glyph)),
               ),
-        ),
+            ];
+            question.explanation += ` 本关假名：${present.join("、")}。`;
+          }
+          return question;
+        }),
       ),
     ];
+  }
+
+  private pickPracticeWords(words: KanaWord[], glyphs: string[]): KanaWord[] {
+    const remaining = shuffle(words, this.random);
+    const uncovered = new Set(glyphs);
+
+    return Array.from({ length: 3 }, () => {
+      const match = remaining.findIndex((word) =>
+        [...word.text].some((glyph) => uncovered.has(glyph)),
+      );
+      const [word] = remaining.splice(Math.max(0, match), 1);
+      for (const glyph of word.text) uncovered.delete(glyph);
+      return word;
+    });
   }
 
   private generateWordSections(level: Level): KanaExerciseSection[] {
@@ -173,6 +204,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
             itemAt(words, index),
             index,
             "word-reading-to-kana",
+            words,
           ),
         ),
       ),
@@ -184,6 +216,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
             itemAt(words, index + 5),
             index,
             "word-kana-to-reading",
+            words,
           ),
         ),
       ),
@@ -256,7 +289,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       glyph,
       speak: glyph,
       answer: glyph,
-      explanation: `${target.reading} 对应 ${glyph}。本题成绩由你对照笔画后自评。`,
+      explanation: `${target.reading} 对应 ${glyph}。`,
     };
   }
 
@@ -298,6 +331,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
     word: KanaWord,
     index: number,
     sectionId: "word-practice" | "word-reading-to-kana",
+    pool: KanaWord[],
   ): KanaChoiceQuestion {
     return {
       id: `${level.id}-word-kana-${index}`,
@@ -310,7 +344,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       answer: word.text,
       options: choices(
         word.text,
-        this.wordsFor(level).map((item) => item.text),
+        pool.map((item) => item.text),
         this.random,
       ),
       explanation: `${word.romaji} 写作 ${word.text}，意思是「${word.meaning}」。`,
@@ -323,6 +357,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
     word: KanaWord,
     index: number,
     sectionId: "word-practice" | "word-kana-to-reading",
+    pool: KanaWord[],
   ): KanaChoiceQuestion {
     return {
       id: `${level.id}-word-reading-${index}`,
@@ -335,7 +370,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       answer: word.romaji,
       options: choices(
         word.romaji,
-        this.wordsFor(level).map((item) => item.romaji),
+        pool.map((item) => item.romaji),
         this.random,
       ),
       explanation: `${word.text} 读作 ${word.romaji}，意思是「${word.meaning}」。`,
@@ -343,9 +378,15 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
     };
   }
 
-  private wordsFor(level: Level): KanaWord[] {
-    const words = kanaWords.filter((word) => word.script === level.script);
-    if (words.length < 4) throw new Error(`${level.script} 词语不足 4 个`);
+  private wordsFor(level: Level, glyphs?: string[]): KanaWord[] {
+    const words = kanaWords.filter(
+      (word) =>
+        word.script === level.script &&
+        (level.script === "hiragana" ||
+          !glyphs ||
+          glyphs.some((glyph) => word.text.includes(glyph))),
+    );
+    if (words.length < 4) throw new Error(`${level.id} 词语不足 4 个`);
     return words;
   }
 }

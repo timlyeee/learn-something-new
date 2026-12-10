@@ -5,6 +5,7 @@ import {
   pronunciationSources,
   type PronunciationSources,
 } from "../lib/speech";
+import { pressFeedback } from "../lib/pressFeedback";
 
 interface Props {
   text: string | readonly string[];
@@ -39,6 +40,7 @@ function AudioButton({
 
   return (
     <button
+      {...pressFeedback}
       ref={ref}
       type="button"
       className={className}

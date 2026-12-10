@@ -1,4 +1,5 @@
 import { kanaRows } from "../../../data/content";
+import { dictationWords, extraKatakanaWords } from "./dictationWords";
 
 export type Script = "hiragana" | "katakana";
 export interface Kana {
@@ -140,86 +141,24 @@ export const kanaWords: KanaWord[] = [
     meaning: "汽车",
     script: "hiragana",
   },
-  {
-    text: "コーヒー",
-    kana: "こーひー",
-    romaji: "kōhī",
-    written: "コーヒー",
-    meaning: "咖啡",
-    script: "katakana",
-  },
-  {
-    text: "パン",
-    kana: "ぱん",
-    romaji: "pan",
-    written: "パン",
-    meaning: "面包",
-    script: "katakana",
-  },
-  {
-    text: "ネコ",
-    kana: "ねこ",
-    romaji: "neko",
-    written: "猫",
-    meaning: "猫",
-    script: "katakana",
-  },
-  {
-    text: "バス",
-    kana: "ばす",
-    romaji: "basu",
-    written: "バス",
-    meaning: "公交车",
-    script: "katakana",
-  },
-  {
-    text: "ホテル",
-    kana: "ほてる",
-    romaji: "hoteru",
-    written: "ホテル",
-    meaning: "酒店",
-    script: "katakana",
-  },
-  {
-    text: "カメラ",
-    kana: "かめら",
-    romaji: "kamera",
-    written: "カメラ",
-    meaning: "相机",
-    script: "katakana",
-  },
-  {
-    text: "テレビ",
-    kana: "てれび",
-    romaji: "terebi",
-    written: "テレビ",
-    meaning: "电视",
-    script: "katakana",
-  },
-  {
-    text: "アイス",
-    kana: "あいす",
-    romaji: "aisu",
-    written: "アイス",
-    meaning: "冰淇淋",
-    script: "katakana",
-  },
-  {
-    text: "タクシー",
-    kana: "たくしー",
-    romaji: "takushī",
-    written: "タクシー",
-    meaning: "出租车",
-    script: "katakana",
-  },
-  {
-    text: "ケーキ",
-    kana: "けーき",
-    romaji: "kēki",
-    written: "ケーキ",
-    meaning: "蛋糕",
-    script: "katakana",
-  },
+  ...Array.from(
+    new Map(
+      [
+        ...Object.values(dictationWords).map(([, word]) => word),
+        ...extraKatakanaWords,
+      ].map((word) => [word[0], word]),
+    ).values(),
+    ([text, meaning, romaji, written = text]): KanaWord => ({
+      text,
+      kana: text.replace(/[ァ-ヶ]/g, (letter) =>
+        String.fromCharCode(letter.charCodeAt(0) - 0x60),
+      ),
+      meaning,
+      romaji,
+      written,
+      script: "katakana",
+    }),
+  ),
 ];
 
 export interface KanaOrigin {

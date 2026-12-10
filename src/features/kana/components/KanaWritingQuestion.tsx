@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ArrowCounterClockwise, Eraser, Eye } from "@phosphor-icons/react";
+import { ArrowCounterClockwise, Eraser } from "@phosphor-icons/react";
+import { strokeBox, strokesFor } from "../domain/strokes";
 import type { KanaWritingQuestion as KanaWritingQuestionData } from "../domain/types";
-import KanaWritingPad from "./KanaWritingPad";
+import KanaWritingPad, { type WritingProgress } from "./KanaWritingPad";
 
 export default function KanaWritingQuestion({
   question,
@@ -13,15 +14,8 @@ export default function KanaWritingQuestion({
   onAnswer: (correct: boolean) => void;
 }) {
   const [padVersion, setPadVersion] = useState(0);
-  const [hasInk, setHasInk] = useState(false);
-  const [reviewing, setReviewing] = useState(false);
+  const [progress, setProgress] = useState<WritingProgress>("empty");
   const [guideReplay, setGuideReplay] = useState(0);
-
-  function clear(): void {
-    setPadVersion((value) => value + 1);
-    setHasInk(false);
-    setReviewing(false);
-  }
 
   return (
     <div className="kana-writing-question">
@@ -30,78 +24,65 @@ export default function KanaWritingQuestion({
         <strong>{question.reading}</strong>
       </div>
       <div className="kana-guided-workspace">
-        <div
-          className="kana-stroke-guide"
-          aria-label={`书写提示：${question.glyph}`}
-        >
-          <svg key={guideReplay} viewBox="0 0 180 180" role="img">
-            <text x="90" y="132" textAnchor="middle">
-              {question.glyph}
-            </text>
-          </svg>
-          <span>动画轮廓提示</span>
-        </div>
-        <KanaWritingPad
-          key={padVersion}
-          label={`书写 ${question.reading} 对应的假名`}
-          disabled={disabled || reviewing}
-          onInk={() => setHasInk(true)}
-        />
-      </div>
-      {!reviewing && (
-        <div className="kana-writing-controls">
-          <button
-            type="button"
-            className="secondary"
-            onClick={clear}
-            disabled={!hasInk}
+        <div className="kana-stroke-guide">
+          <svg
+            key={guideReplay}
+            viewBox={"0 0 " + strokeBox + " " + strokeBox}
+            role="img"
+            aria-label={"笔顺示范：" + question.glyph}
           >
-            <Eraser size={18} weight="regular" aria-hidden="true" /> 清空
-          </button>
+            {strokesFor(question.glyph).map((path, index) => (
+              <path
+                d={path}
+                key={index}
+                pathLength={100}
+                style={{ animationDelay: index * 330 + "ms" }}
+              />
+            ))}
+          </svg>
           <button
             type="button"
             className="secondary"
             onClick={() => setGuideReplay((value) => value + 1)}
           >
-            <ArrowCounterClockwise
-              size={18}
-              weight="regular"
-              aria-hidden="true"
-            />
-            重播提示
-          </button>
-          <button
-            type="button"
-            className="primary"
-            disabled={!hasInk}
-            onClick={() => setReviewing(true)}
-          >
-            <Eye size={18} weight="regular" aria-hidden="true" /> 对照答案
+            <ArrowCounterClockwise size={16} aria-hidden="true" /> 重播
           </button>
         </div>
-      )}
-      {reviewing && !disabled && (
-        <div className="kana-writing-review" role="group" aria-label="手写自评">
-          <p>
-            对照 <strong>{question.glyph}</strong>
-            ，你的字形和主要笔画方向一致吗？
-          </p>
-          <button type="button" className="secondary" onClick={clear}>
-            重写
-          </button>
+        <KanaWritingPad
+          key={padVersion}
+          glyph={question.glyph}
+          label={"书写 " + question.reading + " 对应的假名"}
+          disabled={disabled}
+          onProgress={setProgress}
+        />
+      </div>
+      {!disabled && (
+        <div className="kana-writing-controls">
           <button
             type="button"
             className="secondary"
             onClick={() => onAnswer(false)}
           >
-            需要再练
+            跳过
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            disabled={progress === "empty"}
+            onClick={() => {
+              setProgress("empty");
+              setPadVersion((value) => value + 1);
+            }}
+          >
+            <Eraser size={18} aria-hidden="true" /> 清空
           </button>
           <button
             type="button"
             className="primary"
+            disabled={progress !== "complete"}
             onClick={() => onAnswer(true)}
           >
-            我写对了
+            确认书写
           </button>
         </div>
       )}

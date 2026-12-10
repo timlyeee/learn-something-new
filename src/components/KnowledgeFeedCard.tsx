@@ -5,6 +5,7 @@ import {
   Stack,
 } from "@phosphor-icons/react";
 import type { KanaGridBlock, KnowledgeFeedEntry } from "../types/knowledge";
+import { pressFeedback } from "../lib/pressFeedback";
 
 function kanaGridFor(entry: KnowledgeFeedEntry): KanaGridBlock | undefined {
   return entry.revision.blocks.find(
@@ -29,6 +30,7 @@ export default function KnowledgeFeedCard({
       className={`knowledge-feed-card ${isKatakana ? "is-katakana" : "is-hiragana"}`}
     >
       <button
+        {...pressFeedback}
         type="button"
         onClick={onOpen}
         aria-labelledby={titleId}

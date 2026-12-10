@@ -8,11 +8,14 @@ import {
   type Level,
   type Script,
 } from "../data/kana";
+import { dictationWords } from "../data/dictationWords";
 import PronunciationButton from "../../../components/PronunciationButton";
 import type { QuizResult } from "../../../lib/quiz";
 import { useBack } from "../../../lib/back";
+import { pressFeedback } from "../../../lib/pressFeedback";
 import type { KanaCardTarget } from "../../../data/knowledgeCards";
 import KanaDictation from "../components/KanaDictation";
+import KanaChart from "../components/KanaChart";
 import KanaQuizSession from "../components/KanaQuizSession";
 import { generateKanaExercises } from "../domain/KanaExerciseGenerator";
 import { isKanaLevelUnlocked } from "../domain/progression";
@@ -99,6 +102,7 @@ export default function Kana({
           {selected.kind === "word"
             ? kanaWords
                 .filter((w) => w.script === script)
+                .slice(0, 10)
                 .map((w) => (
                   <PronunciationButton
                     className="word-preview"
@@ -119,7 +123,18 @@ export default function Kana({
                     script === "katakana"
                       ? katakanaOrigins[k[script]]
                       : undefined;
-                  return origin ? (
+                  const preferred = dictationWords[k.hiragana]?.[1][0];
+                  const example =
+                    script === "katakana"
+                      ? kanaWords.find(
+                          (word) =>
+                            word.script === "katakana" &&
+                            (preferred
+                              ? word.text === preferred
+                              : word.text.includes(k.katakana)),
+                        )
+                      : undefined;
+                  return script === "katakana" ? (
                     <div className="kana-story" key={k.hiragana}>
                       <PronunciationButton
                         className="kana-story-glyph"
@@ -129,8 +144,21 @@ export default function Kana({
                         <small>{k.reading}</small>
                       </PronunciationButton>
                       <div className="kana-story-body">
-                        <strong>源自「{origin.source}」</strong>
-                        <p>{origin.story}</p>
+                        {origin && (
+                          <>
+                            <strong>源自「{origin.source}」</strong>
+                            <p>{origin.story}</p>
+                          </>
+                        )}
+                        {example && (
+                          <PronunciationButton
+                            className="kana-story-word"
+                            text={example.text}
+                          >
+                            <span lang="ja">{example.text}</span>{" "}
+                            {example.meaning}
+                          </PronunciationButton>
+                        )}
                       </div>
                     </div>
                   ) : (
@@ -231,6 +259,7 @@ export default function Kana({
               const result = results[level.id];
               return (
                 <button
+                  {...pressFeedback}
                   className={`level-card ${result?.stars ? "completed" : unlocked ? "available" : "locked"}`}
                   key={level.id}
                   disabled={!unlocked}
@@ -279,24 +308,12 @@ export default function Kana({
           </div>
         </>
       ) : (
-        <section className="panel">
+        <section className="panel kana-chart-panel">
           <div className="section-head">
             <h2>{script === "hiragana" ? "平假名表" : "片假名表"}</h2>
             <span className="muted">点击听发音</span>
           </div>
-          <div className="kana-grid">
-            {kana.map((k) => (
-              <PronunciationButton
-                className="kana"
-                key={k.hiragana}
-                text={k[script]}
-                onPlay={activity}
-              >
-                {k[script]}
-                <small>{k.reading}</small>
-              </PronunciationButton>
-            ))}
-          </div>
+          <KanaChart script={script} onPlay={activity} />
           <p className="notice">
             を 作助词通常读 o；ん 是鼻音。じ / ぢ 通常同读 ji，ず / づ 通常同读
             zu。小写 っ / ッ 表示停顿一拍。拗音如 きゃ / キャ 用小写 ゃ / ャ

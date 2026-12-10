@@ -79,7 +79,7 @@ export default function KanaQuizSession({
     submitAnswer({ correct: value === question.answer, response: value });
   }
 
-  function answerSelfCheck(isCorrect: boolean): void {
+  function answerExercise(isCorrect: boolean): void {
     submitAnswer({ correct: isCorrect, response: null });
   }
 
@@ -114,9 +114,7 @@ export default function KanaQuizSession({
           </strong>{" "}
           题 · 正确率 {Math.round((score / questions.length) * 100)}%
         </p>
-        <p className="muted">
-          手写题为对照自评；配对题中途连错会记为本题需要再练。
-        </p>
+        <p className="muted">跳过书写或配对出错的题目可在错题中再练。</p>
         {mistakes.length > 0 && (
           <div className="mistake-list">
             <h3>把这些再记一记</h3>
@@ -209,14 +207,14 @@ export default function KanaQuizSession({
             key={question.id}
             question={question}
             disabled={answered}
-            onAnswer={answerSelfCheck}
+            onAnswer={answerExercise}
           />
         ) : question.kind === "kana-matching" ? (
           <KanaMatchingQuestion
             key={question.id}
             question={question}
             disabled={answered}
-            onAnswer={answerSelfCheck}
+            onAnswer={answerExercise}
           />
         ) : (
           <KanaChoiceQuestion

@@ -1,6 +1,6 @@
 {
   "name": "learn-new",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "dev": "concurrently --kill-others --names API,WEB \"node --watch --import tsx --env-file-if-exists=.env server/index.ts\" \"vite\"",

@@ -101,22 +101,28 @@
   gap: 18px;
 }
 .knowledge-feed-card {
+  --card-shadow-color: var(--orange-500);
   min-width: 0;
   border: 2px solid var(--violet-900);
   border-radius: var(--radius-xl);
   overflow: hidden;
   background: var(--surface);
-  box-shadow: 5px 5px 0 var(--orange-500);
+  box-shadow: 5px 5px 0 var(--card-shadow-color);
   transition:
     transform var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
     box-shadow var(--dur) var(--ease);
-  animation: knowledge-card-in 240ms var(--ease) both;
 }
-.knowledge-feed-card:hover {
-  transform: translate(-2px, -2px);
-  border-color: var(--violet-900);
-  box-shadow: 7px 7px 0 var(--orange-500);
+@media (hover: hover) and (pointer: fine) {
+  .knowledge-feed-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--card-shadow-color);
+  }
+}
+.knowledge-feed-card:is(:active, :has(> button[data-pressed])) {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--card-shadow-color);
+  transition-duration: 0s;
 }
 .knowledge-feed-card:focus-within {
   border-color: var(--primary);
@@ -132,7 +138,7 @@
   color: var(--ink);
   background: var(--surface);
 }
-.knowledge-feed-card > button:active {
+.knowledge-feed-card > button:is(:active, [data-pressed]) {
   background: var(--surface-3);
 }
 .knowledge-card-meta,
@@ -195,10 +201,7 @@
   color: var(--violet-700);
 }
 .knowledge-feed-card.is-katakana {
-  box-shadow: 5px 5px 0 var(--violet-600);
-}
-.knowledge-feed-card.is-katakana:hover {
-  box-shadow: 7px 7px 0 var(--violet-600);
+  --card-shadow-color: var(--violet-600);
 }
 .knowledge-card-copy {
   flex: 1;
@@ -239,16 +242,6 @@
   color: var(--muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-}
-@keyframes knowledge-card-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 .intro .muted {
   font-size: 14px;
@@ -619,8 +612,13 @@
   background: var(--surface-2);
   border-color: var(--line-strong);
 }
-.kana:active {
+button:not(:disabled):is(.kana, .kana-story-glyph, .word-preview):is(
+    :active,
+    [data-pressed]
+  ) {
   transform: scale(0.96);
+  background: var(--primary-tint);
+  transition-duration: 0s;
 }
 .kana small {
   display: block;
@@ -932,14 +930,17 @@
   background: var(--primary-tint);
   border-color: var(--violet-600);
 }
-.level-card:not(:disabled):hover {
-  transform: translate(-2px, -2px);
-  border-color: var(--violet-900);
-  box-shadow: 6px 6px 0 var(--orange-500);
+@media (hover: hover) and (pointer: fine) {
+  .level-card:not(:disabled):hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--violet-900);
+    box-shadow: 6px 6px 0 var(--orange-500);
+  }
 }
-.level-card:not(:disabled):active {
+.level-card:not(:disabled):is(:active, [data-pressed]) {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--orange-500);
+  transition-duration: 0s;
 }
 .level-card:disabled {
   opacity: 0.6;
@@ -1093,7 +1094,8 @@
   border-color: var(--accent);
   background: var(--orange-100);
 }
-.sound-button:active {
+.sound-button:is(:active, [data-pressed]) {
+  transition-duration: 0s;
   transform: translateY(2px) scale(0.98);
 }
 .answer-grid {
@@ -1252,8 +1254,8 @@
   margin-bottom: 0;
 }
 .lesson-intro > .notice {
-  margin-top: 16px;
-  margin-bottom: 14px;
+  margin-top: 22px;
+  margin-bottom: 18px;
 }
 .word-preview-grid {
   display: grid;
