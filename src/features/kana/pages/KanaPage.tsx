@@ -18,6 +18,7 @@ import KanaDictation from "../components/KanaDictation";
 import KanaChart from "../components/KanaChart";
 import KanaQuizSession from "../components/KanaQuizSession";
 import { generateKanaExercises } from "../domain/KanaExerciseGenerator";
+import { wordFitsLevel } from "../domain/kanaLevelContent";
 import { isKanaLevelUnlocked } from "../domain/progression";
 
 export default function Kana({
@@ -86,9 +87,8 @@ export default function Kana({
         </span>
         <h1>{selected.title}</h1>
         <p className="muted">
-          先认识这一关的内容，再完成
-          {selected.kind === "word" ? "两部分 10 道" : "五部分 15 道"}
-          练习。
+          先认识这一关的内容，再完成{selected.kind === "word" ? " 10 " : " 15 "}
+          道练习。不同题型会穿插出现。
         </p>
         <div
           className={
@@ -124,15 +124,16 @@ export default function Kana({
                       ? katakanaOrigins[k[script]]
                       : undefined;
                   const preferred = dictationWords[k.hiragana]?.[1][0];
+                  const examples = kanaWords.filter(
+                    (word) =>
+                      word.script === "katakana" &&
+                      word.text.includes(k.katakana) &&
+                      wordFitsLevel(selected, word.text),
+                  );
                   const example =
                     script === "katakana"
-                      ? kanaWords.find(
-                          (word) =>
-                            word.script === "katakana" &&
-                            (preferred
-                              ? word.text === preferred
-                              : word.text.includes(k.katakana)),
-                        )
+                      ? (examples.find((word) => word.text === preferred) ??
+                        examples[0])
                       : undefined;
                   return script === "katakana" ? (
                     <div className="kana-story" key={k.hiragana}>

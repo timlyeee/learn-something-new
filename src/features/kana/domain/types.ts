@@ -61,5 +61,6 @@ export interface KanaExerciseSet {
   levelId: string;
   script: Script;
   sections: KanaExerciseSection[];
+  questions: KanaQuestion[];
   totalQuestions: number;
 }

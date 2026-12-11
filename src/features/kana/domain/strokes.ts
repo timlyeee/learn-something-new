@@ -1,15 +1,7 @@
 import kanaStrokes from "../data/kanaStrokes.json";
+import type { InkStroke, Point } from "./ink";
 
-export const strokeBox = 109;
 export const strokeSamples = 24;
-
-export type Point = { x: number; y: number };
-export type WritingMode = "guided" | "dictation";
-
-const toleranceByMode = {
-  guided: { minLength: 0.62, maxLength: 1.45, position: 12, shape: 9 },
-  dictation: { minLength: 0.46, maxLength: 1.75, position: 23, shape: 14 },
-};
 
 const paths: Readonly<Partial<Record<string, readonly string[]>>> = kanaStrokes;
 
@@ -24,38 +16,28 @@ function distance(first: Point, second: Point): number {
 }
 
 export function matchesStroke(
-  trace: readonly Point[],
-  standard: readonly Point[],
+  rawTrace: InkStroke,
+  standard: InkStroke,
   standardLength: number,
-  mode: WritingMode,
 ): boolean {
-  if (trace.length < 2) return false;
+  if (rawTrace.length < 2) return false;
+  const trace = simplifyTrace(rawTrace, Math.min(4.5, standardLength * 0.12));
   const lengths = [0];
   for (let index = 1; index < trace.length; index++) {
     lengths.push(lengths[index - 1] + distance(trace[index - 1], trace[index]));
   }
 
   const length = lengths[lengths.length - 1];
-  const tolerance = toleranceByMode[mode];
-  if (
-    length < standardLength * tolerance.minLength ||
-    length > standardLength * tolerance.maxLength
-  )
+  if (length < standardLength * 0.5 || length > standardLength * 1.48)
     return false;
 
   const samples = resample(trace, lengths, length, standard.length);
   const center = centerOf(samples);
   const targetCenter = centerOf(standard);
-  const positionLimit = Math.min(
-    tolerance.position,
-    tolerance.position / 2 + standardLength / 4,
-  );
+  const positionLimit = Math.min(18, 9 + standardLength / 4);
   if (distance(center, targetCenter) > positionLimit) return false;
 
-  const shapeLimit = Math.min(
-    tolerance.shape,
-    tolerance.shape / 2 + standardLength / 6,
-  );
+  const shapeLimit = Math.min(12, 6 + standardLength / 6);
   const scale = standardLength / length;
   let error = 0;
   let reverseError = 0;
@@ -72,6 +54,45 @@ export function matchesStroke(
 
   return (
     error / standard.length <= shapeLimit * 0.75 && error < reverseError * 0.9
+  );
+}
+
+function simplifyTrace(trace: InkStroke, tolerance: number): InkStroke {
+  const last = trace.length - 1;
+  const keep = new Set([0, last]);
+  const ranges: [number, number][] = [[0, last]];
+
+  for (let range = ranges.pop(); range; range = ranges.pop()) {
+    const [start, end] = range;
+    let furthest = start;
+    let largestGap = tolerance;
+    for (let index = start + 1; index < end; index++) {
+      const gap = distanceToSegment(trace[index], trace[start], trace[end]);
+      if (gap > largestGap) {
+        largestGap = gap;
+        furthest = index;
+      }
+    }
+    if (furthest !== start) {
+      keep.add(furthest);
+      ranges.push([start, furthest], [furthest, end]);
+    }
+  }
+
+  return trace.filter((_, index) => keep.has(index));
+}
+
+function distanceToSegment(point: Point, start: Point, end: Point): number {
+  const x = end.x - start.x;
+  const y = end.y - start.y;
+  const squaredLength = x * x + y * y;
+  if (squaredLength === 0) return distance(point, start);
+  const projection =
+    ((point.x - start.x) * x + (point.y - start.y) * y) / squaredLength;
+  const fraction = Math.max(0, Math.min(1, projection));
+  return Math.hypot(
+    point.x - start.x - x * fraction,
+    point.y - start.y - y * fraction,
   );
 }
 

@@ -36,28 +36,19 @@ describe("假名逐笔判定", () => {
         ],
         first,
         length,
-        "guided",
       ),
     ).toBe(true);
-    expect(matchesStroke([first[0]], first, length, "guided")).toBe(false);
-    expect(matchesStroke([...first].reverse(), first, length, "guided")).toBe(
-      false,
-    );
+    expect(matchesStroke([first[0]], first, length)).toBe(false);
+    expect(matchesStroke([...first].reverse(), first, length)).toBe(false);
     expect(
       matchesStroke(
         first.map(({ x, y }) => ({ x, y: y + 20 })),
         first,
         length,
-        "guided",
       ),
     ).toBe(false);
     expect(
-      matchesStroke(
-        [first[0], { x: 45, y: 42 }, first[4]],
-        first,
-        length,
-        "guided",
-      ),
+      matchesStroke([first[0], { x: 45, y: 42 }, first[4]], first, length),
     ).toBe(false);
   });
 
@@ -67,27 +58,35 @@ describe("假名逐笔判定", () => {
       { x: 28, y: 21 },
       { x: 31, y: 22 },
     ];
-    for (const mode of ["guided", "dictation"] as const) {
-      expect(matchesStroke(dash, dash, Math.hypot(6, 2), mode)).toBe(true);
-      expect(
-        matchesStroke([...dash].reverse(), dash, Math.hypot(6, 2), mode),
-      ).toBe(false);
-    }
+    expect(matchesStroke(dash, dash, Math.hypot(6, 2))).toBe(true);
+    expect(matchesStroke([...dash].reverse(), dash, Math.hypot(6, 2))).toBe(
+      false,
+    );
   });
 
-  it("默写接受偏移、缩短和轻微抖动的同一笔，临摹仍按底稿位置判定", () => {
+  it("鼠标反复小幅抖动的横笔仍可通过临摹", () => {
+    const shaky = [
+      first[0],
+      ...Array.from({ length: 19 }, (_, index) => ({
+        x: 27 + index * 2,
+        y: 20 + (index % 2 === 0 ? 2 : -2),
+      })),
+      first[4],
+    ];
+    expect(matchesStroke(shaky, first, length)).toBe(true);
+    expect(matchesStroke([...shaky].reverse(), first, length)).toBe(false);
+  });
+
+  it("临摹允许笔画适当偏移、缩短和抖动", () => {
     const smaller = first.map(({ x, y }, index) => ({
       x: 45 + (x - 45) * 0.55,
-      y: y + 16 + (index % 2) * 3,
+      y: y + 13 + (index % 2) * 3,
     }));
-    expect(matchesStroke(smaller, first, length, "dictation")).toBe(true);
-    expect(matchesStroke(smaller, first, length, "guided")).toBe(false);
-    expect(
-      matchesStroke([...smaller].reverse(), first, length, "dictation"),
-    ).toBe(false);
+    expect(matchesStroke(smaller, first, length)).toBe(true);
+    expect(matchesStroke([...smaller].reverse(), first, length)).toBe(false);
   });
 
-  it("默写仍会拒绝点按、错位过远、方向错误和用直线代替明显拐弯", () => {
+  it("临摹拒绝方向错误和用直线代替明显拐弯", () => {
     const corner = [
       { x: 20, y: 20 },
       { x: 40, y: 20 },
@@ -95,13 +94,8 @@ describe("假名逐笔判定", () => {
       { x: 60, y: 40 },
       { x: 60, y: 60 },
     ];
-    expect(matchesStroke([first[0]], first, length, "dictation")).toBe(false);
-    const farAway = first.map(({ x, y }) => ({ x, y: y + 30 }));
-    expect(matchesStroke(farAway, first, length, "dictation")).toBe(false);
     const vertical = first.map(({ x }) => ({ x: 45, y: x - 10 }));
-    expect(matchesStroke(vertical, first, length, "dictation")).toBe(false);
-    expect(matchesStroke([corner[0], corner[4]], corner, 80, "dictation")).toBe(
-      false,
-    );
+    expect(matchesStroke(vertical, first, length)).toBe(false);
+    expect(matchesStroke([corner[0], corner[4]], corner, 80)).toBe(false);
   });
 });

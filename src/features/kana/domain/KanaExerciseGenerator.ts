@@ -1,4 +1,5 @@
 import type { ScriptedExerciseGenerator } from "../../exercises/domain/generator";
+import { availableKana, wordFitsLevel } from "./kanaLevelContent";
 import {
   kana,
   kanaWords,
@@ -98,14 +99,22 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       level.kind === "word"
         ? this.generateWordSections(level)
         : this.generateKanaSections(level);
+    const questions: KanaQuestion[] = [];
+    const largestSection = Math.max(
+      ...sections.map((item) => item.questions.length),
+    );
+    for (let index = 0; index < largestSection; index++) {
+      for (const item of sections) {
+        const question = item.questions[index];
+        if (question) questions.push(question);
+      }
+    }
     return {
       levelId: level.id,
       script: level.script,
       sections,
-      totalQuestions: sections.reduce(
-        (total, current) => total + current.questions.length,
-        0,
-      ),
+      questions,
+      totalQuestions: questions.length,
     };
   }
 
@@ -229,7 +238,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
     index: number,
   ): KanaChoiceQuestion {
     const answer = target[level.script];
-    const pool = kana
+    const pool = availableKana(level)
       .filter((item) => item.reading !== target.reading)
       .map((item) => item[level.script]);
     return {
@@ -265,7 +274,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       answer: target.reading,
       options: choices(
         target.reading,
-        kana.map((item) => item.reading),
+        availableKana(level).map((item) => item.reading),
         this.random,
       ),
       explanation: origin
@@ -307,13 +316,14 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
       (_, targetIndex) =>
         uniqueTargets[(targetIndex + index) % uniqueTargets.length],
     );
-    const pairs = shuffle(rotated, this.random)
-      .slice(0, Math.min(4, uniqueTargets.length))
-      .map((target, pairIndex) => ({
+    const pairCount = Math.min(4, uniqueTargets.length - 1);
+    const pairs = shuffle(rotated.slice(0, pairCount), this.random).map(
+      (target, pairIndex) => ({
         id: `${level.id}-match-${index}-${pairIndex}`,
         glyph: target[level.script],
         reading: target.reading,
-      }));
+      }),
+    );
     return {
       id: `${level.id}-matching-${index}`,
       sectionId: "kana-matching",
@@ -382,6 +392,7 @@ export class KanaExerciseGenerator implements ScriptedExerciseGenerator<
     const words = kanaWords.filter(
       (word) =>
         word.script === level.script &&
+        wordFitsLevel(level, word.text) &&
         (level.script === "hiragana" ||
           !glyphs ||
           glyphs.some((glyph) => word.text.includes(glyph))),

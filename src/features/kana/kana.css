@@ -134,12 +134,6 @@
   margin: 12px auto 18px;
 }
 
-.kana-section-heading > span {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-}
-
 .kana-section-heading h2 {
   margin-top: 4px;
   font-size: 24px;
@@ -188,58 +182,68 @@
 }
 
 .kana-writing-question {
-  display: grid;
-  gap: 14px;
-  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 420px);
+  gap: 12px;
+  margin: 0 auto;
   text-align: left;
+}
+
+.kana-writing-heading,
+.kana-writing-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .kana-writing-reading {
   display: flex;
   align-items: baseline;
-  justify-content: center;
   gap: 10px;
+  margin: 0;
   color: var(--muted);
 }
 
 .kana-writing-reading strong {
   color: var(--ink);
-  font-size: 32px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .kana-guided-workspace {
   display: grid;
-  grid-template-columns: minmax(72px, 1fr) minmax(0, 2fr);
-  align-items: center;
-  gap: 18px;
-  width: min(100%, 560px);
-  margin: 0 auto 5px;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
 }
 
-.kana-stroke-guide {
-  display: flex;
-  flex-direction: column;
+.kana-writing-replay {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  min-height: 112px;
-  padding: 10px 16px;
-  border: 2px solid var(--violet-600);
-  border-radius: var(--radius-lg);
-  background: var(--primary-tint);
-  color: var(--muted);
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 4px;
   font-size: 12px;
-  font-weight: 700;
+  white-space: nowrap;
 }
 
-.kana-stroke-guide svg {
-  width: min(100%, 96px);
-  height: auto;
+.kana-writing-question .kana-writing-pad {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.kana-writing-question .kana-writing-pad::before,
+.kana-writing-question .kana-writing-pad::after {
+  opacity: 0.42;
 }
 
 .kana-stroke-guide path,
 .kana-tracing-guide,
 .kana-accepted-stroke,
+.kana-original-stroke,
 .kana-live-stroke {
   fill: none;
   stroke: var(--violet-600);
@@ -249,14 +253,15 @@
 }
 
 .kana-stroke-guide path {
+  stroke: var(--primary);
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
   animation: kana-stroke-draw 330ms var(--ease) both;
 }
 
-.kana-stroke-guide button {
-  padding: 5px 8px;
-  white-space: nowrap;
+.kana-stroke-guide {
+  pointer-events: none;
+  animation: kana-stroke-replay-end 160ms ease-out forwards;
 }
 
 .kana-writing-field {
@@ -325,6 +330,9 @@
   width: 100%;
   height: 100%;
   color: var(--ink);
+}
+
+.kana-writing-pad[data-editable="true"] svg {
   cursor: crosshair;
   touch-action: none;
 }
@@ -348,9 +356,22 @@
   stroke: var(--primary);
 }
 
+.kana-original-stroke,
+.kana-dictation .kana-live-stroke {
+  stroke: var(--ink);
+}
+
+.kana-live-dot {
+  fill: var(--primary);
+}
+
+.kana-original-dot,
+.kana-dictation .kana-live-dot {
+  fill: var(--ink);
+}
+
 .kana-writing-feedback {
   min-height: 1.4em;
-  margin-top: 10px;
   font-size: 13px;
   line-height: 1.4;
   text-align: center;
@@ -394,10 +415,6 @@
   width: min(100%, 300px);
 }
 
-.kana-dictation-feedback:empty {
-  position: absolute;
-}
-
 .kana-dictation-answer {
   height: 100%;
   padding: 16px;
@@ -437,6 +454,108 @@
   border-radius: var(--radius-sm);
   background: var(--highlight);
   color: var(--ink);
+}
+
+.kana-dictation-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-weight: 700;
+}
+
+.kana-dictation-size select {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.kana-dictation-assessment {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kana-dictation-assessment > button {
+  flex: 1;
+  padding-inline: 9px;
+  white-space: nowrap;
+}
+
+.kana-dictation-assessment > button:first-child[aria-pressed="true"] {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.kana-dictation-assessment > button:last-child[aria-pressed="true"] {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.kana-dictation-controls .kana-dictation-assessment {
+  flex: 1 1 55%;
+}
+
+.kana-dictation-controls .kana-writing-controls {
+  gap: 8px;
+}
+
+.kana-dictation-controls button {
+  padding-inline: 9px;
+}
+
+.kana-dictation-records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kana-dictation-records > li {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.kana-dictation-records h2 {
+  font-size: 16px;
+}
+
+.kana-dictation-records h2 span,
+.kana-dictation-original > p,
+.kana-dictation-standard > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.kana-dictation-original .kana-writing-pad {
+  width: min(100%, 128px);
+  margin-top: 4px;
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+.kana-dictation-standard {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.kana-dictation-standard strong {
+  display: block;
+  font-size: 38px;
+  line-height: 1.25;
 }
 
 .kana-matching-question {
@@ -532,6 +651,12 @@
   }
 }
 
+@keyframes kana-stroke-replay-end {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (max-width: 850px) {
   .kana-section-steps,
   .kana-section-heading,
@@ -589,26 +714,37 @@
     gap: 8px;
   }
 
-  .kana-writing-reading strong {
-    font-size: 22px;
+  .kana-quiz-card[data-writing="true"] .exercise-body {
+    justify-content: flex-start;
   }
 
-  .kana-stroke-guide {
-    gap: 4px;
-    min-height: 0;
-    padding: 6px;
-    text-align: center;
+  .kana-quiz-card[data-writing="true"] .kana-writing-question {
+    flex: 1 0 auto;
+  }
+
+  .kana-writing-heading {
+    padding: 8px 0 0;
+  }
+
+  .kana-writing-heading .sound-button {
+    min-height: 44px;
   }
 
   .kana-guided-workspace .kana-writing-field {
     width: min(
       100%,
       clamp(
-        112px,
-        100dvh - 336px - env(safe-area-inset-top) - env(safe-area-inset-bottom),
-        350px
+        140px,
+        100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom),
+        340px
       )
     );
+  }
+
+  .kana-quiz-card[data-submitted="true"]
+    .kana-guided-workspace
+    .kana-writing-field {
+    width: min(100%, clamp(130px, 100dvh - 315px, 320px));
   }
 
   .kana-writing-controls > button {

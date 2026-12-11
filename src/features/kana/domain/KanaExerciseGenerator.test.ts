@@ -9,6 +9,81 @@ function fixedRandom(): number {
 }
 
 describe("假名脚本习题生成器", () => {
+  it("学到浊音和半浊音前，字形、读音与词语选项只使用允许的音", () => {
+    for (const script of ["hiragana", "katakana"] as const) {
+      for (const level of levelsFor(script).filter(
+        ({ rows }) => rows.length && Math.max(...rows) < 13,
+      )) {
+        const forbidden = kana.filter(
+          ({ row }) => row >= (Math.max(...level.rows) < 10 ? 10 : 13),
+        );
+        for (const random of [() => 0, fixedRandom, () => 0.99]) {
+          for (const question of generateKanaExercises(level, random)
+            .questions) {
+            if (!("options" in question)) continue;
+            for (const option of question.options) {
+              if (question.kind === "kana-to-sound") {
+                expect(
+                  forbidden.some(({ reading }) => reading === option),
+                ).toBe(false);
+              } else {
+                const glyphs =
+                  question.kind === "word-kana-to-reading"
+                    ? kanaWords.find(
+                        (word) =>
+                          word.script === script && word.romaji === option,
+                      )?.text
+                    : option;
+                expect(glyphs).toBeDefined();
+                expect(
+                  forbidden.some((item) => glyphs?.includes(item[script])),
+                ).toBe(false);
+              }
+            }
+          }
+        }
+      }
+    }
+  });
+  it("各关交错安排题型，同类型配对题轮换字形组合", () => {
+    for (const script of ["hiragana", "katakana"] as const) {
+      for (const level of levelsFor(script)) {
+        const exerciseSet = generateKanaExercises(level, fixedRandom);
+        const questions = exerciseSet.questions;
+        expect(questions).toHaveLength(exerciseSet.totalQuestions);
+        expect(new Set(questions.map(({ id }) => id)).size).toBe(
+          questions.length,
+        );
+        expect(
+          questions.every(
+            (question, index) =>
+              question.sectionId !== questions[index - 1]?.sectionId,
+          ),
+        ).toBe(true);
+        const cycle = level.kind === "word" ? 2 : 5;
+        for (let index = 0; index < questions.length; index += cycle) {
+          expect(
+            new Set(
+              questions
+                .slice(index, index + cycle)
+                .map(({ sectionId }) => sectionId),
+            ).size,
+          ).toBe(cycle);
+        }
+        const pairings = questions.flatMap((question) =>
+          question.kind === "kana-matching"
+            ? [
+                question.pairs
+                  .map(({ glyph }) => glyph)
+                  .sort()
+                  .join(""),
+              ]
+            : [],
+        );
+        expect(new Set(pairings).size).toBe(pairings.length);
+      }
+    }
+  });
   it("普通假名关按五部分生成15题", () => {
     for (const script of ["hiragana", "katakana"] as const) {
       const level = levelsFor(script)[0];

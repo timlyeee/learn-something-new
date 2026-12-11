@@ -13,7 +13,7 @@ export const dictationWords: Record<
 > = {
   あ: [
     ["あめ", "雨"],
-    ["アイス", "冰淇淋", "aisu"],
+    ["アイス", "冰淇淋（アイスクリーム的简称）", "aisu"],
   ],
   い: [
     ["いぬ", "狗"],
@@ -194,6 +194,12 @@ export const dictationWords: Record<
 };
 
 export const extraKatakanaWords: readonly KatakanaWord[] = [
+  ["オイル", "油", "oiru"],
+  ["サイン", "签名", "sain"],
+  ["チョコ", "巧克力", "choko"],
+  ["ナイフ", "小刀", "naifu"],
+  ["ロッカー", "储物柜", "rokkā"],
+  ["ユニット", "单元", "yunitto"],
   ["ヨット", "帆船", "yotto"],
   ["ガラス", "玻璃", "garasu"],
   ["ギター", "吉他", "gitā"],

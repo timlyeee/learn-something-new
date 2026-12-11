@@ -14,14 +14,21 @@ interface SessionQuestion {
   sectionDescription: string;
 }
 
-function flatten(exerciseSet: KanaExerciseSet): SessionQuestion[] {
-  return exerciseSet.sections.flatMap((section) =>
-    section.questions.map((question) => ({
+function buildSessionQuestions(
+  exerciseSet: KanaExerciseSet,
+): SessionQuestion[] {
+  const sections = new Map(
+    exerciseSet.sections.map((section) => [section.id, section]),
+  );
+  return exerciseSet.questions.map((question) => {
+    const section = sections.get(question.sectionId);
+    if (!section) throw new Error(`未知题型 ${question.sectionId}`);
+    return {
       question,
       sectionTitle: section.title,
       sectionDescription: section.description,
-    })),
-  );
+    };
+  });
 }
 
 function promptFor(question: KanaQuestion): string {
@@ -59,7 +66,7 @@ export default function KanaQuizSession({
     next,
     restart,
   } = useExerciseSession<SessionQuestion, string | null>(
-    () => flatten(rebuild()),
+    () => buildSessionQuestions(rebuild()),
     finish,
   );
   const question = current.question;
@@ -73,7 +80,9 @@ export default function KanaQuizSession({
   const sectionTitles = practice
     ? ["错题巩固"]
     : [...new Set(questions.map((item) => item.sectionTitle))];
-  const activeSection = sectionTitles.indexOf(sectionTitle);
+  const upcomingSections = new Set(
+    questions.slice(index + 1).map((item) => item.sectionTitle),
+  );
 
   function answer(value: string): void {
     submitAnswer({ correct: value === question.answer, response: value });
@@ -100,7 +109,7 @@ export default function KanaQuizSession({
           {practice
             ? "错题复习完成"
             : result.stars
-              ? "五个部分都完成了！"
+              ? "本轮练习完成！"
               : "已经走完整轮，再巩固一次。"}
         </h1>
         <div className="stars" aria-label={`${result.stars}颗星`}>
@@ -143,7 +152,11 @@ export default function KanaQuizSession({
     );
 
   return (
-    <section className="quiz-card exercise-screen kana-quiz-card">
+    <section
+      className="quiz-card exercise-screen kana-quiz-card"
+      data-writing={question.kind === "kana-writing"}
+      data-submitted={answered}
+    >
       <div className="quiz-top">
         <button
           className="link"
@@ -168,21 +181,21 @@ export default function KanaQuizSession({
       </div>
 
       <div className="exercise-body" key={question.id}>
-        <div className="kana-section-steps" aria-label="练习部分">
-          {sectionTitles.map((sectionTitle, sectionIndex) => (
+        <div className="kana-section-steps" aria-label="练习题型">
+          {sectionTitles.map((name, sectionIndex) => (
             <span
-              key={sectionTitle}
+              key={name}
               className={
-                sectionIndex < activeSection
-                  ? "is-complete"
-                  : sectionIndex === activeSection
-                    ? "is-current"
+                name === sectionTitle
+                  ? "is-current"
+                  : !upcomingSections.has(name)
+                    ? "is-complete"
                     : ""
               }
-              aria-current={sectionIndex === activeSection ? "step" : undefined}
+              aria-current={name === sectionTitle ? "true" : undefined}
             >
               <i>{sectionIndex + 1}</i>
-              {sectionTitle}
+              {name}
             </span>
           ))}
         </div>
@@ -191,16 +204,15 @@ export default function KanaQuizSession({
           {practice ? "错题巩固" : title} · {subtitle}
         </span>
         <div className="kana-section-heading">
-          <span>
-            第 {activeSection + 1} / {sectionTitles.length} 部分
-          </span>
           <h2>{sectionTitle}</h2>
           <p>{sectionDescription}</p>
         </div>
-        <div className="exercise-question-heading">
-          <h3 className="question-title">{question.hint}</h3>
-          <PronunciationButton text={question.speak} />
-        </div>
+        {question.kind !== "kana-writing" && (
+          <div className="exercise-question-heading">
+            <h3 className="question-title">{question.hint}</h3>
+            <PronunciationButton text={question.speak} />
+          </div>
+        )}
 
         {question.kind === "kana-writing" ? (
           <KanaWritingQuestion

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowCounterClockwise, Eraser } from "@phosphor-icons/react";
-import { strokeBox, strokesFor } from "../domain/strokes";
+import PronunciationButton from "../../../components/PronunciationButton";
 import type { KanaWritingQuestion as KanaWritingQuestionData } from "../domain/types";
 import KanaWritingPad, { type WritingProgress } from "./KanaWritingPad";
 
@@ -19,43 +19,30 @@ export default function KanaWritingQuestion({
 
   return (
     <div className="kana-writing-question">
-      <div className="kana-writing-reading">
-        <span>请写出</span>
-        <strong>{question.reading}</strong>
+      <div className="kana-writing-heading">
+        <h3 className="kana-writing-reading">
+          <span>写出</span>
+          <strong>{question.reading}</strong>
+        </h3>
+        <PronunciationButton text={question.speak} label="听读音" />
       </div>
       <div className="kana-guided-workspace">
-        <div className="kana-stroke-guide">
-          <svg
-            key={guideReplay}
-            viewBox={"0 0 " + strokeBox + " " + strokeBox}
-            role="img"
-            aria-label={"笔顺示范：" + question.glyph}
-          >
-            {strokesFor(question.glyph).map((path, index) => (
-              <path
-                d={path}
-                key={index}
-                pathLength={100}
-                style={{ animationDelay: index * 330 + "ms" }}
-              />
-            ))}
-          </svg>
-          <button
-            type="button"
-            className="secondary"
-            onClick={() => setGuideReplay((value) => value + 1)}
-          >
-            <ArrowCounterClockwise size={16} aria-hidden="true" /> 重播
-          </button>
-        </div>
         <KanaWritingPad
           key={padVersion}
           glyph={question.glyph}
-          mode="guided"
           label={"书写 " + question.reading + " 对应的假名"}
+          guideReplay={guideReplay}
           disabled={disabled}
           onProgress={setProgress}
-        />
+        >
+          <button
+            type="button"
+            className="link kana-writing-replay"
+            onClick={() => setGuideReplay((value) => value + 1)}
+          >
+            <ArrowCounterClockwise size={16} aria-hidden="true" /> 重播笔顺
+          </button>
+        </KanaWritingPad>
       </div>
       {!disabled && (
         <div className="kana-writing-controls">
@@ -72,6 +59,7 @@ export default function KanaWritingQuestion({
             disabled={progress === "empty"}
             onClick={() => {
               setProgress("empty");
+              setGuideReplay(0);
               setPadVersion((value) => value + 1);
             }}
           >
