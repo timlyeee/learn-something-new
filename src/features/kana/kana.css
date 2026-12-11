@@ -335,6 +335,7 @@
 .kana-writing-pad[data-editable="true"] svg {
   cursor: crosshair;
   touch-action: none;
+  user-select: none;
 }
 
 .kana-accepted-stroke {
@@ -728,6 +729,11 @@
 
   .kana-writing-heading .sound-button {
     min-height: 44px;
+  }
+
+  .kana-guided-workspace {
+    align-items: start;
+    padding-top: clamp(12px, 6dvh - 12px, 44px);
   }
 
   .kana-guided-workspace .kana-writing-field {

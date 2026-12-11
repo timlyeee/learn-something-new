@@ -43,7 +43,13 @@ export default function KanaInkCanvas({
   }
 
   function start(event: PointerEvent<SVGSVGElement>) {
-    if (!onStroke || stroke.current || event.button !== 0) return;
+    if (
+      !onStroke ||
+      event.button !== 0 ||
+      (stroke.current && stroke.current.id !== event.pointerId)
+    )
+      return;
+    event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     const points: Point[] = [];
     stroke.current = { id: event.pointerId, points };
@@ -80,7 +86,11 @@ export default function KanaInkCanvas({
         onPointerMove={move}
         onPointerUp={finish}
         onPointerCancel={cancel}
-        onLostPointerCapture={cancel}
+        onLostPointerCapture={(event) => {
+          if (event.pointerType !== "mouse" || event.buttons === 0)
+            cancel(event);
+        }}
+        onDragStart={(event) => event.preventDefault()}
       >
         {children}
         {ink.map((points, index) =>
